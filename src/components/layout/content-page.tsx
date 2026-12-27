@@ -2,6 +2,8 @@ import type React from 'react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { ModeToggle } from "@/components/ui/mode-toggle"
 import { SidebarTrigger } from "@/components/ui/sidebar"
+import { AcademicYearSelector } from "@/components/academic-year/AcademicYearSelector"
+import { AcademicYearBanner } from "@/components/academic-year/AcademicYearBanner"
 
 interface ContentPageProps {
   /**
@@ -54,15 +56,15 @@ export function ContentPage({
           )}
         </div>
 
-        {/* Right side: Optional header actions */}
-        {headerActions && (
-          <div className="flex items-center gap-1 flex-shrink-0">
-            {headerActions}
-          </div>
-        )}
+        {/* Right side: global academic year selector + optional header actions */}
+        <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
+          <AcademicYearSelector />
+          {headerActions}
+        </div>
       </CardHeader>
 
       <CardContent className="flex-1 overflow-auto p-2 sm:p-6">
+        <AcademicYearBanner />
         {children}
       </CardContent>
     </Card>

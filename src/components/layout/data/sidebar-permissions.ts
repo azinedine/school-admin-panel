@@ -228,6 +228,11 @@ export const ADMIN_SIDEBAR: NavGroup[] = [
         icon: Users,
       },
       {
+        title: 'nav.academicYears',
+        url: '/admin/academic-years',
+        icon: Calendar,
+      },
+      {
         title: 'nav.classes',
         url: '/admin/classes',
         icon: BookOpen,
