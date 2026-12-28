@@ -7,6 +7,7 @@ export interface Wilaya {
   id: number
   code: string
   name: string
+  name_fr?: string
   name_ar: string | null
   municipalities_count?: number
   institutions_count?: number
@@ -14,8 +15,10 @@ export interface Wilaya {
 
 export interface Municipality {
   id: number
+  code?: string | null
   wilaya_id: number
   name: string
+  name_fr?: string
   name_ar: string | null
   wilaya?: Wilaya
   institutions_count?: number
@@ -23,15 +26,22 @@ export interface Municipality {
 
 export interface Institution {
   id: number
+  code?: string | null
+  national_identifier?: string | null
   wilaya_id: number
   municipality_id: number
+  commune_id?: number
   name: string
+  name_fr?: string
   name_ar: string | null
   address: string | null
   phone: string | null
   email: string | null
   type: 'primary' | 'middle' | 'secondary' | 'university' | 'vocational' | 'other'
+  institution_type?: string
   is_active: boolean
+  is_verified?: boolean
+  verification_notes?: string | null
   wilaya?: Wilaya
   municipality?: Municipality
   created_at: string
@@ -99,12 +109,12 @@ export function useWilayas() {
   })
 }
 
-// Fetch municipalities for a wilaya
+// Fetch municipalities (communes) for a wilaya
 export function useMunicipalities(wilayaId: number | undefined) {
   return useQuery<Municipality[]>({
     queryKey: ['municipalities', wilayaId],
     queryFn: async () => {
-      const response = await apiClient.get<MunicipalitiesResponse>(`/v1/wilayas/${wilayaId}/municipalities`)
+      const response = await apiClient.get<MunicipalitiesResponse>(`/v1/wilayas/${wilayaId}/communes`)
       return response.data.data
     },
     enabled: !!wilayaId,
@@ -139,6 +149,25 @@ export function useInstitution(id: number) {
       return response.data.data
     },
     enabled: !!id,
+  })
+}
+
+// Fetch institutions by commune (server-side filtered)
+export function useInstitutionsByCommune(communeId?: number, options: { enabled?: boolean } = {}) {
+  return useQuery<InstitutionsResponse>({
+    queryKey: ['institutions', 'commune', communeId],
+    queryFn: async () => {
+      if (!communeId) {
+        return { success: true, data: [], meta: { current_page: 1, last_page: 1, per_page: 15, total: 0 } }
+      }
+
+      const response = await apiClient.get<InstitutionsResponse>(
+        `/v1/communes/${communeId}/institutions`
+      )
+      return response.data
+    },
+    enabled: options.enabled && !!communeId,
+    retry: false,
   })
 }
 
