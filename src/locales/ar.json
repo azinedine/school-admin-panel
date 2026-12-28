@@ -198,7 +198,8 @@
     "settings": "الإعدادات",
     "profile": "الملف الشخصي",
     "academicYears": "السنوات الدراسية",
-    "competencies": "الكفاءات"
+    "competencies": "الكفاءات",
+    "aiAssistant": "المساعد الذكي"
   },
   "profilePage": {
     "title": "الملف الشخصي",
@@ -1507,6 +1508,141 @@
         "STUDENTS_LOW_PERFORMANCE": "{{count}} تلميذ بحاجة لدعم دراسي",
         "OPEN_REVIEW_ALERTS": "{{count}} تنبيه متابعة أسبوعية غير محلول"
       }
+    }
+  },
+  "parentPortal": {
+    "selectChild": "اختر الابن",
+    "noChildrenLinked": "لا يوجد أبناء مرتبطون بحسابك بعد. يرجى التواصل مع إدارة المؤسسة.",
+    "dashboard": {
+      "title": "فضاء الأولياء",
+      "description": "متابعة النتائج الدراسية والمواظبة وأخبار المدرسة لأبنائكم."
+    },
+    "notifications": {
+      "title": "تنبيهات المدرسة",
+      "codes": {
+        "UNJUSTIFIED_ABSENCES": "{{count}} غياب غير مبرر",
+        "DISCIPLINARY_REPORTS": "{{count}} تقرير تأديبي",
+        "OPEN_WEEKLY_ALERTS": "{{count}} تنبيه بيداغوجي مفتوح"
+      }
+    },
+    "children": {
+      "description": "اختر ابناً للمتابعة أو قم بتحميل تقريره الدراسي.",
+      "selected": "المختار",
+      "select": "متابعة هذا الابن",
+      "downloadReport": "تحميل التقرير",
+      "reportDownloaded": "تم تحميل التقرير",
+      "reportsCard": "التقارير والسجل",
+      "reportsDesc": "تقارير قابلة للتحميل والسجل الدراسي"
+    },
+    "academics": {
+      "tabGrades": "النقاط والنتائج",
+      "tabObservations": "ملاحظات الأساتذة",
+      "noObservations": "لا توجد ملاحظات مسجلة بعد."
+    },
+    "behavior": {
+      "positiveFeedback": "الإشادات الإيجابية",
+      "observationsAndAlerts": "الملاحظات والإشعارات التأديبية",
+      "noAlerts": "لا توجد إشعارات تأديبية أو ملاحظات سلبية."
+    },
+    "announcements": {
+      "description": "إعلانات المؤسسة والإشادات والتنبيهات التأديبية.",
+      "shortDesc": "الإعلانات والسلوك",
+      "schoolTitle": "إعلانات المؤسسة",
+      "empty": "لا توجد إعلانات منشورة بعد."
+    },
+    "messages": {
+      "description": "التواصل مع المؤسسة عندما تسمح سياسة المدرسة بذلك.",
+      "shortDesc": "مراسلة الإدارة",
+      "disabledByPolicy": "المراسلة معطلة حالياً حسب سياسة المؤسسة.",
+      "newTitle": "إرسال رسالة",
+      "regarding": "بخصوص: {{name}}",
+      "subject": "الموضوع",
+      "body": "نص الرسالة",
+      "send": "إرسال",
+      "sent": "تم إرسال الرسالة",
+      "historyTitle": "سجل الرسائل",
+      "empty": "لا توجد رسائل بعد."
+    }
+  },
+  "aiAssistant": {
+    "title": "مساعد الأستاذ الذكي",
+    "description": "توليد مسودات المذكرات والتقييمات والتمارين وتحليل التقدم الدراسي بشكل مجهول الهوية.",
+    "quota": "متبقي {{remaining}}/{{limit}} اليوم",
+    "notConfigured": "مفتاح مزود الذكاء الاصطناعي غير مضبوط على الخادم (GEMINI_API_KEY أو OPENAI_API_KEY في .env).",
+    "disclaimer": "مقترحات الذكاء الاصطناعي هي مسودات أولية منفصلة عن المحتوى الرسمي المعتمد. يبقى الأستاذ مسؤولاً عن المراجعة والمصادقة قبل الاستخدام، ولا يتم منح نقاط أو قرارات تأديبية تلقائياً.",
+    "generate": "توليد المسودة",
+    "historyTitle": "المسودات الأخيرة",
+    "previewTitle": "مراجعة المسودة والمصادقة",
+    "badgeAiGenerated": "مقترح بالذكاء الاصطناعي",
+    "statusApproved": "مُصادق عليه من الأستاذ",
+    "statusPending": "بانتظار مصادقة الأستاذ",
+    "approve": "مصادقة",
+    "saveToLessons": "حفظ في المذكرات",
+    "emptyPreview": "املأ النموذج على الجانب لتوليد مسودة بيداغوجية قابلة للتعديل.",
+    "tabs": {
+      "lessonPrep": "المذكرات",
+      "assessment": "الاختبارات",
+      "content": "التمارين",
+      "analysis": "التحليل"
+    },
+    "lessonPrep": {
+      "title": "مسودة تحضير الدرس"
+    },
+    "assessment": {
+      "title": "مولّد الفروض والاختبارات",
+      "quiz": "تقويم",
+      "test": "فرض",
+      "exam": "اختبار"
+    },
+    "content": {
+      "title": "تمارين ومحتوى تعليمي"
+    },
+    "analysis": {
+      "title": "تحليل مجهول الهوية للتلميذ",
+      "privacyNote": "يتم حذف اسم التلميذ ورقمه قبل إرسال البيانات لمزود الذكاء الاصطناعي.",
+      "run": "تحليل التقدم"
+    },
+    "fields": {
+      "topic": "الموضوع",
+      "unit": "المقطع التعلمي",
+      "duration": "المدة (دقيقة)",
+      "verifiedCompetency": "كفاءة معتمدة (اختياري)",
+      "language": "لغة المخرجات",
+      "difficulty": "الصعوبة",
+      "count": "عدد الأسئلة",
+      "questionTypes": "أنواع الأسئلة",
+      "targetGroup": "الفئة المستهدفة"
+    },
+    "difficulty": {
+      "easy": "سهل",
+      "medium": "متوسط",
+      "hard": "صعب",
+      "mixed": "متنوع"
+    },
+    "qTypes": {
+      "mcq": "اختيار من متعدد",
+      "short_answer": "إجابة قصيرة",
+      "problem_solving": "وضعية إدماجية / حل مشكلة",
+      "true_false": "صحيح / خطأ"
+    },
+    "contentTypes": {
+      "revision": "مراجعة",
+      "remediation": "معالجة بيداغوجية",
+      "differentiated": "تمارين متدرجة"
+    },
+    "groups": {
+      "struggling": "يحتاج دعماً",
+      "average": "متوسط",
+      "advanced": "متفوق",
+      "mixed": "متنوع"
+    },
+    "messages": {
+      "generated": "تم توليد المسودة",
+      "edited": "تم تحديث المسودة",
+      "invalidJson": "صيغة JSON غير صالحة",
+      "approved": "تمت مصادقة الأستاذ",
+      "savedToLessons": "تم الحفظ في مذكرات الدروس",
+      "discarded": "تم حذف المسودة"
     }
   }
 }

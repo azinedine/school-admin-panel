@@ -1,9 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
+import ParentDashboardPage from '@/pages/parent/ParentDashboardPage'
 
 export const Route = createFileRoute('/_authenticated/parent/dashboard')({
-  component: RouteComponent,
+  component: ParentDashboardPage,
 })
-
-function RouteComponent() {
-  return <div>Hello "/_authenticated/parent/dashboard"!</div>
-}

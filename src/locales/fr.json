@@ -189,7 +189,8 @@
     "settings": "Paramètres",
     "profile": "Profil",
     "academicYears": "Années scolaires",
-    "competencies": "Compétences"
+    "competencies": "Compétences",
+    "aiAssistant": "Assistant IA"
   },
   "profilePage": {
     "title": "Profil utilisateur",
@@ -1498,6 +1499,141 @@
         "STUDENTS_LOW_PERFORMANCE": "{{count}} élève(s) nécessitant un soutien scolaire",
         "OPEN_REVIEW_ALERTS": "{{count}} alerte(s) hebdomadaire(s) non résolue(s)"
       }
+    }
+  },
+  "parentPortal": {
+    "selectChild": "Choisir un enfant",
+    "noChildrenLinked": "Aucun enfant n'est encore lié à votre compte. Contactez l'administration.",
+    "dashboard": {
+      "title": "Espace Parent",
+      "description": "Suivez les résultats scolaires, l'assiduité et les informations de votre enfant."
+    },
+    "notifications": {
+      "title": "Alertes scolaires",
+      "codes": {
+        "UNJUSTIFIED_ABSENCES": "{{count}} absence(s) non justifiée(s)",
+        "DISCIPLINARY_REPORTS": "{{count}} rapport(s) disciplinaire(s)",
+        "OPEN_WEEKLY_ALERTS": "{{count}} alerte(s) pédagogique(s) ouverte(s)"
+      }
+    },
+    "children": {
+      "description": "Sélectionnez un enfant à suivre ou téléchargez son bulletin récapitulatif.",
+      "selected": "Sélectionné",
+      "select": "Suivre cet enfant",
+      "downloadReport": "Télécharger le rapport",
+      "reportDownloaded": "Rapport téléchargé",
+      "reportsCard": "Rapports & Historique",
+      "reportsDesc": "Rapports téléchargeables et parcours"
+    },
+    "academics": {
+      "tabGrades": "Notes & Résultats",
+      "tabObservations": "Observations des enseignants",
+      "noObservations": "Aucune observation enregistrée."
+    },
+    "behavior": {
+      "positiveFeedback": "Retours positifs",
+      "observationsAndAlerts": "Observations & Notifications disciplinaires",
+      "noAlerts": "Aucune notification disciplinaire."
+    },
+    "announcements": {
+      "description": "Annonces de l'établissement, retours positifs et notifications.",
+      "shortDesc": "Annonces & comportement",
+      "schoolTitle": "Annonces de l'établissement",
+      "empty": "Aucune annonce publiée."
+    },
+    "messages": {
+      "description": "Communiquez avec l'établissement si la politique de l'école le permet.",
+      "shortDesc": "Contacter l'administration",
+      "disabledByPolicy": "La messagerie est actuellement désactivée par votre établissement.",
+      "newTitle": "Envoyer un message",
+      "regarding": "Concernant : {{name}}",
+      "subject": "Objet",
+      "body": "Message",
+      "send": "Envoyer",
+      "sent": "Message envoyé",
+      "historyTitle": "Historique des messages",
+      "empty": "Aucun message."
+    }
+  },
+  "aiAssistant": {
+    "title": "Assistant Pédagogique IA",
+    "description": "Générez des brouillons de fiches, évaluations, exercices et analyses anonymisées.",
+    "quota": "{{remaining}}/{{limit}} restants aujourd'hui",
+    "notConfigured": "Clé API IA non configurée sur le serveur (GEMINI_API_KEY ou OPENAI_API_KEY dans .env).",
+    "disclaimer": "Les suggestions IA sont des brouillons distincts du référentiel vérifié. Vous restez responsable de la validation avant utilisation. Aucune note ni sanction n'est générée automatiquement.",
+    "generate": "Générer le brouillon",
+    "historyTitle": "Brouillons récents",
+    "previewTitle": "Relecture & Approbation",
+    "badgeAiGenerated": "Suggestion générée par IA",
+    "statusApproved": "Approuvé par l'enseignant",
+    "statusPending": "En attente d'approbation",
+    "approve": "Approuver",
+    "saveToLessons": "Enregistrer en fiche",
+    "emptyPreview": "Remplissez un formulaire à gauche pour générer un brouillon pédagogique.",
+    "tabs": {
+      "lessonPrep": "Leçons",
+      "assessment": "Devoirs",
+      "content": "Exercices",
+      "analysis": "Analyse"
+    },
+    "lessonPrep": {
+      "title": "Brouillon de préparation de leçon"
+    },
+    "assessment": {
+      "title": "Générateur d'évaluations",
+      "quiz": "Quiz",
+      "test": "Devoir",
+      "exam": "Examen"
+    },
+    "content": {
+      "title": "Contenu & Exercices différenciés"
+    },
+    "analysis": {
+      "title": "Analyse anonymisée de l'élève",
+      "privacyNote": "Les noms et identifiants sont supprimés avant tout envoi au fournisseur IA.",
+      "run": "Analyser la progression"
+    },
+    "fields": {
+      "topic": "Sujet",
+      "unit": "Unité d'apprentissage",
+      "duration": "Durée (min)",
+      "verifiedCompetency": "Compétence vérifiée (optionnel)",
+      "language": "Langue de sortie",
+      "difficulty": "Difficulté",
+      "count": "Questions",
+      "questionTypes": "Types de questions",
+      "targetGroup": "Groupe cible"
+    },
+    "difficulty": {
+      "easy": "Facile",
+      "medium": "Moyen",
+      "hard": "Difficile",
+      "mixed": "Mixte"
+    },
+    "qTypes": {
+      "mcq": "QCM",
+      "short_answer": "Réponse courte",
+      "problem_solving": "Résolution de problème",
+      "true_false": "Vrai / Faux"
+    },
+    "contentTypes": {
+      "revision": "Révision",
+      "remediation": "Remédiation",
+      "differentiated": "Différencié"
+    },
+    "groups": {
+      "struggling": "En difficulté",
+      "average": "Moyen",
+      "advanced": "Avancé",
+      "mixed": "Mixte"
+    },
+    "messages": {
+      "generated": "Brouillon IA généré",
+      "edited": "Brouillon mis à jour",
+      "invalidJson": "Format JSON invalide",
+      "approved": "Brouillon approuvé",
+      "savedToLessons": "Enregistré dans les fiches de leçons",
+      "discarded": "Brouillon supprimé"
     }
   }
 }

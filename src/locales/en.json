@@ -204,7 +204,8 @@
     "settings": "Settings",
     "profile": "Profile",
     "academicYears": "Academic years",
-    "competencies": "Competencies"
+    "competencies": "Competencies",
+    "aiAssistant": "AI Assistant"
   },
   "profilePage": {
     "title": "User Profile",
@@ -1506,6 +1507,141 @@
         "STUDENTS_LOW_PERFORMANCE": "{{count}} student(s) requiring academic support",
         "OPEN_REVIEW_ALERTS": "{{count}} unresolved weekly review alert(s)"
       }
+    }
+  },
+  "parentPortal": {
+    "selectChild": "Select child",
+    "noChildrenLinked": "No children are linked to your account yet. Please contact your school administration.",
+    "dashboard": {
+      "title": "Parent Dashboard",
+      "description": "Monitor your child's academic progress, attendance, and school updates."
+    },
+    "notifications": {
+      "title": "School Alerts",
+      "codes": {
+        "UNJUSTIFIED_ABSENCES": "{{count}} unjustified absence(s)",
+        "DISCIPLINARY_REPORTS": "{{count}} disciplinary report(s)",
+        "OPEN_WEEKLY_ALERTS": "{{count}} open pedagogical alert(s)"
+      }
+    },
+    "children": {
+      "description": "Select a child to monitor, view school details, or download their report.",
+      "selected": "Selected",
+      "select": "Monitor Child",
+      "downloadReport": "Download Report",
+      "reportDownloaded": "Report downloaded",
+      "reportsCard": "Reports & History",
+      "reportsDesc": "Downloadable reports & school history"
+    },
+    "academics": {
+      "tabGrades": "Grades & Results",
+      "tabObservations": "Teacher Observations",
+      "noObservations": "No teacher observations recorded yet."
+    },
+    "behavior": {
+      "positiveFeedback": "Positive Feedback",
+      "observationsAndAlerts": "Observations & Disciplinary Notifications",
+      "noAlerts": "No disciplinary notifications or negative observations."
+    },
+    "announcements": {
+      "description": "School announcements, positive feedback, and disciplinary notifications.",
+      "shortDesc": "School notices & behavior updates",
+      "schoolTitle": "Institution Announcements",
+      "empty": "No announcements published yet."
+    },
+    "messages": {
+      "description": "Communicate with your institution when enabled by school policy.",
+      "shortDesc": "Contact school administration",
+      "disabledByPolicy": "Messaging is currently disabled by your institution policy.",
+      "newTitle": "Send a Message",
+      "regarding": "Regarding: {{name}}",
+      "subject": "Subject",
+      "body": "Message",
+      "send": "Send",
+      "sent": "Message sent",
+      "historyTitle": "Message History",
+      "empty": "No messages yet."
+    }
+  },
+  "aiAssistant": {
+    "title": "AI Teacher Assistant",
+    "description": "Generate editable lesson drafts, assessments, exercises, and anonymized student analysis.",
+    "quota": "{{remaining}}/{{limit}} left today",
+    "notConfigured": "AI provider API key is not configured on the server. Set GEMINI_API_KEY or OPENAI_API_KEY in backend .env.",
+    "disclaimer": "AI suggestions are drafts only and are clearly separated from verified curriculum content. You remain responsible for reviewing and approving all content before use. No grades or disciplinary decisions are ever generated automatically.",
+    "generate": "Generate Draft",
+    "historyTitle": "Recent AI Drafts",
+    "previewTitle": "AI Draft Review & Approval",
+    "badgeAiGenerated": "AI-Generated Suggestion",
+    "statusApproved": "Approved by Teacher",
+    "statusPending": "Pending Teacher Approval",
+    "approve": "Approve",
+    "saveToLessons": "Save to Lessons",
+    "emptyPreview": "Fill in a form on the left to generate an editable pedagogical draft.",
+    "tabs": {
+      "lessonPrep": "Lessons",
+      "assessment": "Exams",
+      "content": "Exercises",
+      "analysis": "Analysis"
+    },
+    "lessonPrep": {
+      "title": "Lesson Preparation Draft"
+    },
+    "assessment": {
+      "title": "Assessment Generator",
+      "quiz": "Quiz",
+      "test": "Test",
+      "exam": "Exam"
+    },
+    "content": {
+      "title": "Educational Content & Exercises"
+    },
+    "analysis": {
+      "title": "Anonymized Student Analysis",
+      "privacyNote": "Student names and IDs are stripped before sending data to the AI provider.",
+      "run": "Analyze Progress"
+    },
+    "fields": {
+      "topic": "Topic",
+      "unit": "Learning Unit",
+      "duration": "Duration (min)",
+      "verifiedCompetency": "Verified Competency (optional)",
+      "language": "Output Language",
+      "difficulty": "Difficulty",
+      "count": "Questions",
+      "questionTypes": "Question Types",
+      "targetGroup": "Target Group"
+    },
+    "difficulty": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard",
+      "mixed": "Mixed"
+    },
+    "qTypes": {
+      "mcq": "MCQ",
+      "short_answer": "Short Answer",
+      "problem_solving": "Problem Solving",
+      "true_false": "True / False"
+    },
+    "contentTypes": {
+      "revision": "Revision",
+      "remediation": "Remediation",
+      "differentiated": "Differentiated"
+    },
+    "groups": {
+      "struggling": "Needs support",
+      "average": "Average",
+      "advanced": "Advanced",
+      "mixed": "Mixed"
+    },
+    "messages": {
+      "generated": "AI draft generated",
+      "edited": "Draft updated",
+      "invalidJson": "Invalid JSON format",
+      "approved": "Draft approved by teacher",
+      "savedToLessons": "Saved to Lesson Preparations",
+      "discarded": "Draft discarded"
     }
   }
 }

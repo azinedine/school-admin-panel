@@ -68,6 +68,7 @@ import { Route as AuthenticatedSuperAdminSchoolsRouteImport } from './routes/_au
 import { Route as AuthenticatedSuperAdminSecurityRouteImport } from './routes/_authenticated/super-admin/security'
 import { Route as AuthenticatedSuperAdminSettingsRouteImport } from './routes/_authenticated/super-admin/settings'
 import { Route as AuthenticatedSuperAdminUsersRouteImport } from './routes/_authenticated/super-admin/users'
+import { Route as AuthenticatedTeacherAiAssistantRouteImport } from './routes/_authenticated/teacher/ai-assistant'
 import { Route as AuthenticatedTeacherAnnouncementsRouteImport } from './routes/_authenticated/teacher/announcements'
 import { Route as AuthenticatedTeacherAttendanceRouteImport } from './routes/_authenticated/teacher/attendance'
 import { Route as AuthenticatedTeacherClassesRouteImport } from './routes/_authenticated/teacher/classes'
@@ -434,6 +435,12 @@ const AuthenticatedSuperAdminUsersRoute =
     path: '/users',
     getParentRoute: () => AuthenticatedSuperAdminRouteRoute,
   } as any)
+const AuthenticatedTeacherAiAssistantRoute =
+  AuthenticatedTeacherAiAssistantRouteImport.update({
+    id: '/ai-assistant',
+    path: '/ai-assistant',
+    getParentRoute: () => AuthenticatedTeacherRouteRoute,
+  } as any)
 const AuthenticatedTeacherAnnouncementsRoute =
   AuthenticatedTeacherAnnouncementsRouteImport.update({
     id: '/announcements',
@@ -612,6 +619,7 @@ export interface FileRoutesByFullPath {
   '/super-admin/security': typeof AuthenticatedSuperAdminSecurityRoute
   '/super-admin/settings': typeof AuthenticatedSuperAdminSettingsRoute
   '/super-admin/users': typeof AuthenticatedSuperAdminUsersRoute
+  '/teacher/ai-assistant': typeof AuthenticatedTeacherAiAssistantRoute
   '/teacher/announcements': typeof AuthenticatedTeacherAnnouncementsRoute
   '/teacher/attendance': typeof AuthenticatedTeacherAttendanceRoute
   '/teacher/classes': typeof AuthenticatedTeacherClassesRoute
@@ -692,6 +700,7 @@ export interface FileRoutesByTo {
   '/super-admin/security': typeof AuthenticatedSuperAdminSecurityRoute
   '/super-admin/settings': typeof AuthenticatedSuperAdminSettingsRoute
   '/super-admin/users': typeof AuthenticatedSuperAdminUsersRoute
+  '/teacher/ai-assistant': typeof AuthenticatedTeacherAiAssistantRoute
   '/teacher/announcements': typeof AuthenticatedTeacherAnnouncementsRoute
   '/teacher/attendance': typeof AuthenticatedTeacherAttendanceRoute
   '/teacher/classes': typeof AuthenticatedTeacherClassesRoute
@@ -774,6 +783,7 @@ export interface FileRoutesById {
   '/_authenticated/super-admin/security': typeof AuthenticatedSuperAdminSecurityRoute
   '/_authenticated/super-admin/settings': typeof AuthenticatedSuperAdminSettingsRoute
   '/_authenticated/super-admin/users': typeof AuthenticatedSuperAdminUsersRoute
+  '/_authenticated/teacher/ai-assistant': typeof AuthenticatedTeacherAiAssistantRoute
   '/_authenticated/teacher/announcements': typeof AuthenticatedTeacherAnnouncementsRoute
   '/_authenticated/teacher/attendance': typeof AuthenticatedTeacherAttendanceRoute
   '/_authenticated/teacher/classes': typeof AuthenticatedTeacherClassesRoute
@@ -856,6 +866,7 @@ export interface FileRouteTypes {
     | '/super-admin/security'
     | '/super-admin/settings'
     | '/super-admin/users'
+    | '/teacher/ai-assistant'
     | '/teacher/announcements'
     | '/teacher/attendance'
     | '/teacher/classes'
@@ -936,6 +947,7 @@ export interface FileRouteTypes {
     | '/super-admin/security'
     | '/super-admin/settings'
     | '/super-admin/users'
+    | '/teacher/ai-assistant'
     | '/teacher/announcements'
     | '/teacher/attendance'
     | '/teacher/classes'
@@ -1017,6 +1029,7 @@ export interface FileRouteTypes {
     | '/_authenticated/super-admin/security'
     | '/_authenticated/super-admin/settings'
     | '/_authenticated/super-admin/users'
+    | '/_authenticated/teacher/ai-assistant'
     | '/_authenticated/teacher/announcements'
     | '/_authenticated/teacher/attendance'
     | '/_authenticated/teacher/classes'
@@ -1463,6 +1476,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSuperAdminUsersRouteImport
       parentRoute: typeof AuthenticatedSuperAdminRouteRoute
     }
+    '/_authenticated/teacher/ai-assistant': {
+      id: '/_authenticated/teacher/ai-assistant'
+      path: '/ai-assistant'
+      fullPath: '/teacher/ai-assistant'
+      preLoaderRoute: typeof AuthenticatedTeacherAiAssistantRouteImport
+      parentRoute: typeof AuthenticatedTeacherRouteRoute
+    }
     '/_authenticated/teacher/announcements': {
       id: '/_authenticated/teacher/announcements'
       path: '/announcements'
@@ -1758,6 +1778,7 @@ const AuthenticatedSuperAdminRouteRouteWithChildren =
   )
 
 interface AuthenticatedTeacherRouteRouteChildren {
+  AuthenticatedTeacherAiAssistantRoute: typeof AuthenticatedTeacherAiAssistantRoute
   AuthenticatedTeacherAnnouncementsRoute: typeof AuthenticatedTeacherAnnouncementsRoute
   AuthenticatedTeacherAttendanceRoute: typeof AuthenticatedTeacherAttendanceRoute
   AuthenticatedTeacherClassesRoute: typeof AuthenticatedTeacherClassesRoute
@@ -1779,6 +1800,7 @@ interface AuthenticatedTeacherRouteRouteChildren {
 
 const AuthenticatedTeacherRouteRouteChildren: AuthenticatedTeacherRouteRouteChildren =
   {
+    AuthenticatedTeacherAiAssistantRoute: AuthenticatedTeacherAiAssistantRoute,
     AuthenticatedTeacherAnnouncementsRoute:
       AuthenticatedTeacherAnnouncementsRoute,
     AuthenticatedTeacherAttendanceRoute: AuthenticatedTeacherAttendanceRoute,

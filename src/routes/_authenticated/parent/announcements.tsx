@@ -1,9 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
+import ParentAnnouncementsPage from '@/pages/parent/ParentAnnouncementsPage'
 
 export const Route = createFileRoute('/_authenticated/parent/announcements')({
-  component: RouteComponent,
+  component: ParentAnnouncementsPage,
 })
-
-function RouteComponent() {
-  return <div>Hello "/_authenticated/parent/announcements"!</div>
-}

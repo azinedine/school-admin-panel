@@ -11,6 +11,7 @@ import {
   ClipboardList,
   GraduationCap,
   Award,
+  Sparkles,
   Shield,
   Database,
   Lock as LockIcon,
@@ -174,6 +175,11 @@ export const TEACHER_SIDEBAR: NavGroup[] = [
         title: 'nav.competencies',
         url: '/teacher/competencies',
         icon: Award,
+      },
+      {
+        title: 'nav.aiAssistant',
+        url: '/teacher/ai-assistant',
+        icon: Sparkles,
       },
       {
         title: 'nav.homework',
