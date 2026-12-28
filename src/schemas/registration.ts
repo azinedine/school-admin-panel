@@ -1,110 +1,114 @@
 import { z } from 'zod'
 
+const PHONE_REGEX = /^(\+?\d{1,3}[- ]?)?\d{8,12}$/
+const todayStr = () => new Date().toISOString().slice(0, 10)
+
 /**
  * Registration Form Schema
- * Validates all fields for user registration across all roles
+ * Validates all fields per role with strict conditional rules, password confirmation,
+ * phone format, and date checks.
  */
-
-// Helper to create the schema with translations
 export const createRegistrationSchema = (t: (key: string) => string) => {
-  // Base schema for all roles
   const baseSchema = z.object({
-    // Step 1: Account Info
     name: z.string().min(2, t('auth.validation.nameLength')),
     email: z.string().email(t('auth.validation.emailInvalid')),
     password: z.string().min(8, t('auth.validation.passwordLength')),
-    // role: z.enum(['admin', 'teacher', 'student', 'parent']), // Removed, handled by discriminated union
-
-    // Step 2: Location (common to all)
+    password_confirmation: z.string().min(1, t('auth.validation.confirmPasswordRequired')),
     wilaya: z.string().min(1, t('auth.validation.wilayaRequired')),
     municipality: z.string().min(1, t('auth.validation.municipalityRequired')),
     institution_id: z.string().min(1, t('auth.validation.institutionRequired')),
   })
 
-  // Teacher-specific fields
-  const teacherFields = z.object({
+  const personalFields = z.object({
     name_ar: z.string().min(1, t('auth.validation.arabicNameRequired')),
     gender: z.enum(['male', 'female'], { message: t('auth.validation.genderRequired') }),
-    date_of_birth: z.string().min(1, t('auth.validation.dobRequired')),
-    phone: z.string().min(1, t('auth.validation.phoneRequired')),
-    years_of_experience: z.coerce.number().min(0, t('auth.validation.experienceRequired')),
-    subjects: z.array(z.string())
+    date_of_birth: z
+      .string()
+      .min(1, t('auth.validation.dobRequired'))
+      .refine((v) => v < todayStr(), t('auth.validation.dobInvalid')),
+  })
+
+  const teacherFields = personalFields.extend({
+    phone: z
+      .string()
+      .min(1, t('auth.validation.phoneRequired'))
+      .regex(PHONE_REGEX, t('auth.validation.phoneInvalid')),
+    years_of_experience: z.coerce
+      .number()
+      .min(0, t('auth.validation.experienceRequired'))
+      .max(60, t('auth.validation.experienceMax')),
+    subjects: z
+      .array(z.string())
       .min(1, t('auth.validation.subjectsRequired'))
       .superRefine((val, ctx) => {
-        const hasArabic = val.includes('arabic');
-        const hasIslamic = val.includes('islamic');
-        const hasHistory = val.includes('history');
-        const hasCivic = val.includes('civic');
-
-        // Rule: Max 2 subjects allowed
-        if (val.length > 2) {
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            message: t('auth.validation.maxSubjects'),
-          });
-          return;
+        const unique = Array.from(new Set(val))
+        if (unique.length !== val.length) {
+          ctx.addIssue({ code: z.ZodIssueCode.custom, message: t('auth.validation.duplicateItems') })
+          return
         }
-
+        if (val.length > 2) {
+          ctx.addIssue({ code: z.ZodIssueCode.custom, message: t('auth.validation.maxSubjects') })
+          return
+        }
         if (val.length === 2) {
-          const isValidCombination =
-            (hasArabic && hasIslamic) ||
-            (hasHistory && hasCivic);
-
-          if (!isValidCombination) {
-            ctx.addIssue({
-              code: z.ZodIssueCode.custom,
-              message: t('auth.validation.invalidSubjectCombination'),
-            });
+          const valid =
+            (val.includes('arabic') && val.includes('islamic')) ||
+            (val.includes('history') && val.includes('civic'))
+          if (!valid) {
+            ctx.addIssue({ code: z.ZodIssueCode.custom, message: t('auth.validation.invalidSubjectCombination') })
           }
         }
       }),
     levels: z.array(z.string()).min(1, t('auth.validation.levelsRequired')),
   })
 
-  // Student-specific fields
-  const studentFields = z.object({
+  const studentFields = personalFields.extend({
     class: z.string().min(1, t('auth.validation.classRequired')),
   })
 
-  // Parent-specific fields
-  const parentFields = z.object({
-    linkedStudentId: z.string().min(1, t('auth.validation.linkedStudentRequired')),
-  })
-
-  // Admin-specific fields
   const adminFields = z.object({
     department: z.string().min(1, t('auth.validation.departmentRequired')),
     position: z.string().min(1, t('auth.validation.positionRequired')),
-    dateOfHiring: z.string().min(1, t('auth.validation.hiringDateRequired')),
+    dateOfHiring: z
+      .string()
+      .min(1, t('auth.validation.hiringDateRequired'))
+      .refine((v) => v <= todayStr(), t('auth.validation.hiringDateInvalid')),
     officeLocation: z.string().min(1, t('auth.validation.officeLocationRequired')),
-    workPhone: z.string().min(1, t('auth.validation.workPhoneRequired')),
-    notes: z.string().optional(),
+    workPhone: z
+      .string()
+      .min(1, t('auth.validation.workPhoneRequired'))
+      .regex(PHONE_REGEX, t('auth.validation.phoneInvalid')),
+    notes: z.string().max(1000).optional(),
   })
 
-  // Combined schema using discriminated union for conditional validation
-  return z.discriminatedUnion('role', [
-    baseSchema.extend({ role: z.literal('student') }).merge(studentFields),
-    baseSchema.extend({ role: z.literal('teacher') }).merge(teacherFields),
-    baseSchema.extend({ role: z.literal('parent') }).merge(parentFields),
-    baseSchema.extend({ role: z.literal('admin') }).merge(adminFields),
-  ])
+  return z
+    .discriminatedUnion('role', [
+      baseSchema.extend({ role: z.literal('student') }).merge(studentFields),
+      baseSchema.extend({ role: z.literal('teacher') }).merge(teacherFields),
+      baseSchema.extend({ role: z.literal('admin') }).merge(adminFields),
+    ])
+    .superRefine((data, ctx) => {
+      if (data.password !== data.password_confirmation) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['password_confirmation'],
+          message: t('auth.validation.passwordMismatch'),
+        })
+      }
+    })
 }
 
-// Export type based on a dummy schema (structure remains constant)
-const dummySchema = createRegistrationSchema((key) => key)
-export type RegistrationFormData = z.infer<typeof dummySchema>
+export type RegistrationFormData = z.infer<ReturnType<typeof createRegistrationSchema>>
 
-// The flat payload structure sent to the backend
 export interface RegistrationPayload {
   name: string
   email: string
   password: string
   password_confirmation: string
-  role: string
+  role: 'student' | 'teacher' | 'admin'
   wilaya: string
   municipality: string
   institution_id: string
-  // Optional fields
   name_ar?: string
   gender?: 'male' | 'female'
   date_of_birth?: string
@@ -113,8 +117,6 @@ export interface RegistrationPayload {
   subjects?: string[]
   levels?: string[]
   class?: string
-  linkedStudentId?: string
-  // Admin fields
   department?: string
   position?: string
   date_of_hiring?: string
@@ -123,18 +125,15 @@ export interface RegistrationPayload {
   notes?: string
 }
 
-// Comprehensive type for the form state (superset of all union members)
 export interface RegistrationFormState {
   name: string
   email: string
   password: string
-  password_confirmation?: string // Not in payload interface but used in form? Schema doesn't show it but onSubmit uses it.
-  role: 'admin' | 'teacher' | 'student' | 'parent' | string // string allowed for initial state
+  password_confirmation: string
+  role: 'admin' | 'teacher' | 'student'
   wilaya: string
   municipality: string
   institution_id: string
-
-  // Optional fields
   name_ar: string
   gender?: 'male' | 'female'
   date_of_birth: string
@@ -143,9 +142,6 @@ export interface RegistrationFormState {
   subjects: string[]
   levels: string[]
   class: string
-  linkedStudentId: string
-
-  // Admin fields (CamelCase as per Schema)
   department: string
   position: string
   dateOfHiring: string
@@ -154,22 +150,15 @@ export interface RegistrationFormState {
   notes: string
 }
 
-/**
- * Default values for the registration form
- */
 export const registrationDefaults: RegistrationFormState = {
-  // Account
   name: '',
   email: '',
   password: '',
+  password_confirmation: '',
   role: 'student',
-
-  // Location
   wilaya: '',
   municipality: '',
   institution_id: '',
-
-  // Teacher fields
   name_ar: '',
   gender: undefined,
   date_of_birth: '',
@@ -177,14 +166,7 @@ export const registrationDefaults: RegistrationFormState = {
   years_of_experience: undefined,
   subjects: [],
   levels: [],
-
-  // Student fields
   class: '',
-
-  // Parent fields
-  linkedStudentId: '',
-
-  // Admin fields
   department: '',
   position: '',
   dateOfHiring: '',

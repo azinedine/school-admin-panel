@@ -116,7 +116,18 @@
       "officeLocation": "Office Location",
       "officeLocationPlaceholder": "e.g. Building A, Room 101",
       "notes": "Notes / Remarks",
-      "notesPlaceholder": "Any additional information..."
+      "notesPlaceholder": "Any additional information...",
+      "locationAndInstitution": "Location & Institution",
+      "adminInfo": "Administrative Information",
+      "confirmPassword": "Confirm Password",
+      "confirmPasswordPlaceholder": "Re-enter password",
+      "experienceYears": "Experience (in years)",
+      "passwordStrength": {
+        "weak": "Weak",
+        "fair": "Fair",
+        "good": "Good",
+        "strong": "Strong"
+      }
     },
     "validation": {
       "nameLength": "Name must be at least 2 characters",
@@ -146,7 +157,14 @@
       "subjectsRequired": "Subjects are required",
       "levelsRequired": "Levels are required",
       "classRequired": "Class is required",
-      "linkedStudentRequired": "Linked student is required"
+      "linkedStudentRequired": "Linked student is required",
+      "confirmPasswordRequired": "Please confirm your password",
+      "passwordMismatch": "Passwords do not match",
+      "phoneInvalid": "Enter a valid phone number (8-12 digits)",
+      "dobInvalid": "Date of birth must be in the past",
+      "hiringDateInvalid": "Employment date cannot be in the future",
+      "experienceMax": "Experience cannot exceed 60 years",
+      "duplicateItems": "Duplicate selections are not allowed"
     },
     "roles": {
       "super_admin": "Super Administrator",

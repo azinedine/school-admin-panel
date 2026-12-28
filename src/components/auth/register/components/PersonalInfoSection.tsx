@@ -1,8 +1,6 @@
-import { useFormContext, type FieldError } from "react-hook-form"
-import { useTranslation } from "react-i18next"
-import { TextField } from "@/components/ui/form-fields"
-import { DatePicker } from "@/components/ui/form-fields"
-import { SelectField } from "@/components/ui/form-fields"
+import { useFormContext, type FieldError } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import { DatePicker, SelectField, TextField } from '@/components/ui/form-fields'
 
 export function PersonalInfoSection() {
   const { t } = useTranslation()
@@ -15,26 +13,29 @@ export function PersonalInfoSection() {
   ]
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
       <TextField
         name="name_ar"
         label={t('profilePage.arabicName')}
         placeholder={t('auth.register.nameArPlaceholder')}
         dir="rtl"
+        required
       />
 
       <SelectField
         label={t('profilePage.gender')}
         value={gender}
-        onChange={(val) => setValue('gender', val)}
+        onChange={(val) => setValue('gender', val, { shouldValidate: true })}
         options={genderOptions}
         placeholder={t('auth.register.selectGender')}
         error={errors.gender as FieldError | undefined}
+        required
       />
 
       <DatePicker
         name="date_of_birth"
         label={t('profilePage.dateOfBirth')}
+        required
       />
     </div>
   )

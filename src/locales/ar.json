@@ -110,7 +110,18 @@
       "officeLocation": "موقع المكتب",
       "officeLocationPlaceholder": "مثال: المبنى أ، الغرفة 101",
       "notes": "ملاحظات",
-      "notesPlaceholder": "أي معلومات إضافية..."
+      "notesPlaceholder": "أي معلومات إضافية...",
+      "locationAndInstitution": "الموقع والمؤسسة التربوية",
+      "adminInfo": "المعلومات الإدارية",
+      "confirmPassword": "تأكيد كلمة المرور",
+      "confirmPasswordPlaceholder": "أعد إدخال كلمة المرور",
+      "experienceYears": "سنوات الخبرة (بالسنوات)",
+      "passwordStrength": {
+        "weak": "ضعيفة",
+        "fair": "متوسطة",
+        "good": "جيدة",
+        "strong": "قوية"
+      }
     },
     "validation": {
       "nameLength": "يجب أن يحتوي الاسم على 2 أحرف على الأقل",
@@ -140,7 +151,14 @@
       "subjectsRequired": "المواد مطلوبة",
       "levelsRequired": "المستويات مطلوبة",
       "classRequired": "القسم مطلوب",
-      "linkedStudentRequired": "الطالب المرتبط مطلوب"
+      "linkedStudentRequired": "الطالب المرتبط مطلوب",
+      "confirmPasswordRequired": "يرجى تأكيد كلمة المرور",
+      "passwordMismatch": "كلمتا المرور غير متطابقتين",
+      "phoneInvalid": "رقم هاتف غير صالح (8 إلى 12 رقماً)",
+      "dobInvalid": "يجب أن يكون تاريخ الميلاد في الماضي",
+      "hiringDateInvalid": "تاريخ التوظيف لا يمكن أن يكون في المستقبل",
+      "experienceMax": "سنوات الخبرة لا تتجاوز 60 سنة",
+      "duplicateItems": "لا يسمح بتكرار الاختيارات"
     },
     "roles": {
       "super_admin": "المسؤول الأعلى",

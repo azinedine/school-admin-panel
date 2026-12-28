@@ -1,8 +1,7 @@
-import { useFormContext, type FieldError } from "react-hook-form"
-import { useTranslation } from "react-i18next"
-import { SelectField } from "@/components/ui/form-fields"
-// Hooks
-import { useWilayas, useMunicipalities, useInstitutionsByLocation } from "@/hooks/use-institutions"
+import { useFormContext, type FieldError } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import { SelectField } from '@/components/ui/form-fields'
+import { useInstitutionsByLocation, useMunicipalities, useWilayas } from '@/hooks/use-institutions'
 
 export function LocationSection() {
   const { t, i18n } = useTranslation()
@@ -11,51 +10,52 @@ export function LocationSection() {
 
   const selectedWilaya = watch('wilaya')
   const selectedMunicipality = watch('municipality')
+  const selectedInstitution = watch('institution_id')
 
-  // Data Fetching
   const { data: wilayas, isLoading: loadingWilayas } = useWilayas()
   const { data: municipalities, isLoading: loadingMunicipalities } = useMunicipalities(
-    selectedWilaya ? parseInt(selectedWilaya) : undefined
+    selectedWilaya ? parseInt(selectedWilaya, 10) : undefined
   )
   const { data: institutionsData, isLoading: loadingInstitutions } = useInstitutionsByLocation(
-    selectedWilaya ? parseInt(selectedWilaya) : undefined,
-    selectedMunicipality ? parseInt(selectedMunicipality) : undefined,
+    selectedWilaya ? parseInt(selectedWilaya, 10) : undefined,
+    selectedMunicipality ? parseInt(selectedMunicipality, 10) : undefined,
     { enabled: !!selectedWilaya && !!selectedMunicipality }
   )
-  // Transform data for SelectField
+
   const institutions = institutionsData?.data || []
   const hasInstitutions = institutions.length > 0
-  const noInstitutionsFound = selectedMunicipality && !loadingInstitutions && !hasInstitutions
+  const noInstitutionsFound = Boolean(selectedMunicipality && !loadingInstitutions && !hasInstitutions)
 
-  const wilayaOptions = wilayas?.map(w => ({
-    value: w.id.toString(),
-    label: isRTL ? (w.name_ar || w.name) : w.name
-  })) || []
+  const wilayaOptions =
+    wilayas?.map((w) => ({
+      value: w.id.toString(),
+      label: isRTL ? w.name_ar || w.name : w.name,
+    })) || []
 
-  const municipalityOptions = municipalities?.map(m => ({
-    value: m.id.toString(),
-    label: isRTL ? (m.name_ar || m.name) : m.name
-  })) || []
+  const municipalityOptions =
+    municipalities?.map((m) => ({
+      value: m.id.toString(),
+      label: isRTL ? m.name_ar || m.name : m.name,
+    })) || []
 
-  // Create institution options, handling empty state
   const institutionOptions = hasInstitutions
-    ? institutions.map(i => ({
-      value: i.id.toString(),
-      label: isRTL ? (i.name_ar || i.name) : i.name
-    }))
+    ? institutions.map((i) => ({
+        value: i.id.toString(),
+        label: isRTL ? i.name_ar || i.name : i.name,
+      }))
     : []
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
       <SelectField
         label={t('auth.register.wilaya')}
         placeholder={t('auth.register.selectWilaya')}
         options={wilayaOptions}
         value={selectedWilaya}
         onChange={(val) => {
-          setValue('wilaya', val)
-          setValue('municipality', '') // Reset dependents
-          setValue('institution_id', '')
+          setValue('wilaya', val, { shouldValidate: true })
+          setValue('municipality', '', { shouldValidate: false })
+          setValue('institution_id', '', { shouldValidate: false })
         }}
         isLoading={loadingWilayas}
         error={errors.wilaya as FieldError}
@@ -68,8 +68,8 @@ export function LocationSection() {
         options={municipalityOptions}
         value={selectedMunicipality}
         onChange={(val) => {
-          setValue('municipality', val)
-          setValue('institution_id', '') // Reset dependent
+          setValue('municipality', val, { shouldValidate: true })
+          setValue('institution_id', '', { shouldValidate: false })
         }}
         isLoading={loadingMunicipalities}
         disabled={!selectedWilaya}
@@ -79,19 +79,14 @@ export function LocationSection() {
 
       <SelectField
         label={t('auth.register.institution')}
-        placeholder={
-          noInstitutionsFound
-            ? t('auth.register.noInstitutions')
-            : t('auth.register.selectInstitution')
-        }
+        placeholder={noInstitutionsFound ? t('auth.register.noInstitutions') : t('auth.register.selectInstitution')}
         options={institutionOptions}
-        value={watch('institution_id')}
-        onChange={(val) => setValue('institution_id', val)}
+        value={selectedInstitution}
+        onChange={(val) => setValue('institution_id', val, { shouldValidate: true })}
         isLoading={loadingInstitutions}
         disabled={!selectedMunicipality || noInstitutionsFound}
         error={errors.institution_id as FieldError}
-        required={!noInstitutionsFound}
-        className="sm:col-span-2 lg:col-span-1"
+        required
       />
     </div>
   )

@@ -12,80 +12,83 @@ import { AcademicSection } from './components/AcademicSection'
 import { AdminAdditionalInfoSection } from './components/AdminAdditionalInfoSection'
 
 export function RegisterForm() {
-    const {
-        methods,
-        handleSubmit,
-        onSubmit,
-        onError,
-        loading,
-        role,
-        t,
-        isRTL
-    } = useRegisterForm()
+  const {
+    methods,
+    handleSubmit,
+    onSubmit,
+    onError,
+    loading,
+    role,
+    t,
+    isRTL,
+  } = useRegisterForm()
 
-    return (
-        <div className="min-h-screen bg-muted/20 p-4 lg:p-8 relative pt-10 lg:pt-16">
-            {loading && <FullScreenLoader />}
+  return (
+    <div className="min-h-screen bg-muted/20 p-4 sm:p-6 lg:p-8 relative" dir={isRTL ? 'rtl' : 'ltr'}>
+      {loading && <FullScreenLoader />}
 
-            <div className="w-full max-w-7xl mx-auto space-y-6">
-                <RegisterHeader
-                    title={t('auth.register.title')}
-                    description={t('auth.register.step1Desc')}
-                />
+      <div className="w-full max-w-5xl mx-auto space-y-6">
+        <RegisterHeader
+          title={t('auth.register.title')}
+          description={t('auth.register.step1Desc')}
+        />
 
-                <FormProvider {...methods}>
-                    <form onSubmit={handleSubmit(onSubmit, onError)} className="space-y-6">
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                            {/* Account Information */}
-                            <div className="space-y-6">
-                                <FormSection title={t('auth.register.accountInfo')} columns={1}>
-                                    <AccountInfoSection />
-                                </FormSection>
+        <FormProvider {...methods}>
+          <form onSubmit={handleSubmit(onSubmit, onError)} className="space-y-6">
+            {/* Shared Account & Location */}
+            <FormSection title={t('auth.register.accountInfo')} columns={1}>
+              <AccountInfoSection />
+            </FormSection>
 
-                                <FormSection title={t('auth.register.locationAndInstitution', 'Location & Institution')} columns={1}>
-                                    <LocationSection />
-                                </FormSection>
-                            </div>
+            <FormSection title={t('auth.register.locationAndInstitution', 'Location & Institution')} columns={1}>
+              <LocationSection />
+            </FormSection>
 
-                            {/* Role Specific Information */}
-                            <div className="space-y-6">
-                                {role === 'teacher' && (
-                                    <>
-                                        <FormSection title={t('profilePage.personalInfo')} columns={1}>
-                                            <PersonalInfoSection />
-                                        </FormSection>
-                                        <FormSection title={t('profilePage.professionalInfo')} columns={1}>
-                                            <ProfessionalInfoSection />
-                                        </FormSection>
-                                    </>
-                                )}
+            {/* Student Sections */}
+            {role === 'student' && (
+              <>
+                <FormSection title={t('profilePage.personalInfo')} columns={1}>
+                  <PersonalInfoSection />
+                </FormSection>
+                <FormSection title={t('profilePage.academicInfo')} columns={1}>
+                  <AcademicSection role="student" />
+                </FormSection>
+              </>
+            )}
 
-                                {role === 'admin' ? (
-                                    <FormSection title={t('auth.register.additionalInfo')} columns={1}>
-                                        <AdminAdditionalInfoSection />
-                                    </FormSection>
-                                ) : (
-                                    <FormSection
-                                        title={role === 'teacher' ? t('profilePage.academicInfo') : t('auth.register.additionalInfo')}
-                                        columns={1}
-                                    >
-                                        <AcademicSection role={role} />
-                                    </FormSection>
-                                )}
-                            </div>
-                        </div>
+            {/* Teacher Sections */}
+            {role === 'teacher' && (
+              <>
+                <FormSection title={t('profilePage.personalInfo')} columns={1}>
+                  <PersonalInfoSection />
+                </FormSection>
+                <FormSection title={t('profilePage.professionalInfo')} columns={1}>
+                  <ProfessionalInfoSection />
+                </FormSection>
+                <FormSection title={t('profilePage.academicInfo')} columns={1}>
+                  <AcademicSection role="teacher" />
+                </FormSection>
+              </>
+            )}
 
-                        <RegisterFooter
-                            hasAccountText={t('auth.register.hasAccount')}
-                            loginText={t('auth.login.submit')}
-                            submitText={t('auth.register.submit')}
-                            loadingText={t('common.processing')}
-                            isLoading={loading}
-                            isRTL={isRTL}
-                        />
-                    </form>
-                </FormProvider>
-            </div>
-        </div>
-    )
+            {/* Administrator Section */}
+            {role === 'admin' && (
+              <FormSection title={t('auth.register.adminInfo', 'Administrative Information')} columns={1}>
+                <AdminAdditionalInfoSection />
+              </FormSection>
+            )}
+
+            <RegisterFooter
+              hasAccountText={t('auth.register.hasAccount')}
+              loginText={t('auth.login.submit')}
+              submitText={t('auth.register.submit')}
+              loadingText={t('common.loading')}
+              isLoading={loading}
+              isRTL={isRTL}
+            />
+          </form>
+        </FormProvider>
+      </div>
+    </div>
+  )
 }

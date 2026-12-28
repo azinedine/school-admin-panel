@@ -116,7 +116,18 @@
       "officeLocation": "Bureau",
       "officeLocationPlaceholder": "ex: Bâtiment A, Salle 101",
       "notes": "Notes / Remarques",
-      "notesPlaceholder": "Toute information supplémentaire..."
+      "notesPlaceholder": "Toute information supplémentaire...",
+      "locationAndInstitution": "Localisation & Établissement",
+      "adminInfo": "Informations administratives",
+      "confirmPassword": "Confirmer le mot de passe",
+      "confirmPasswordPlaceholder": "Ressaisir le mot de passe",
+      "experienceYears": "Expérience (en années)",
+      "passwordStrength": {
+        "weak": "Faible",
+        "fair": "Moyen",
+        "good": "Bon",
+        "strong": "Fort"
+      }
     },
     "validation": {
       "nameLength": "Le nom doit comporter au moins 2 caractères",
@@ -131,7 +142,14 @@
       "positionRequired": "Le poste est requis",
       "hiringDateRequired": "La date d'embauche est requise",
       "officeLocationRequired": "Le bureau est requis",
-      "workPhoneRequired": "Le téléphone professionnel est requis"
+      "workPhoneRequired": "Le téléphone professionnel est requis",
+      "confirmPasswordRequired": "Veuillez confirmer le mot de passe",
+      "passwordMismatch": "Les mots de passe ne correspondent pas",
+      "phoneInvalid": "Numéro de téléphone invalide (8 à 12 chiffres)",
+      "dobInvalid": "La date de naissance doit être dans le passé",
+      "hiringDateInvalid": "La date d'embauche ne peut pas être future",
+      "experienceMax": "L'expérience ne peut pas dépasser 60 ans",
+      "duplicateItems": "Les doublons ne sont pas autorisés"
     },
     "roles": {
       "super_admin": "Super Administrateur",
