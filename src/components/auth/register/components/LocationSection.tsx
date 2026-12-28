@@ -2,6 +2,7 @@ import { useFormContext, type FieldError } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { SearchableSelectField } from '@/components/ui/form-fields'
 import {
+  useEducationLevels,
   useInstitutionsByCommune,
   useMunicipalities,
   useWilayas,
@@ -10,12 +11,14 @@ import {
 export function LocationSection() {
   const { t, i18n } = useTranslation()
   const isRTL = i18n.dir() === 'rtl'
+  const lang = i18n.language
   const {
     watch,
     setValue,
     formState: { errors },
   } = useFormContext()
 
+  const selectedEducationLevel = watch('education_level') as 'middle' | 'secondary' | undefined
   const selectedWilaya = watch('wilaya')
   const selectedMunicipality = watch('municipality')
   const selectedInstitution = watch('institution_id')
@@ -24,37 +27,78 @@ export function LocationSection() {
   const communeId = selectedMunicipality ? parseInt(selectedMunicipality, 10) : undefined
 
   const {
+    data: educationLevels,
+    isLoading: loadingLevels,
+    isError: errorLevels,
+    refetch: refetchLevels,
+  } = useEducationLevels()
+
+  const {
     data: wilayas,
     isLoading: loadingWilayas,
     isError: errorWilayas,
     refetch: refetchWilayas,
-  } = useWilayas()
+  } = useWilayas(selectedEducationLevel)
 
   const {
     data: municipalities,
     isLoading: loadingMunicipalities,
     isError: errorMunicipalities,
     refetch: refetchMunicipalities,
-  } = useMunicipalities(wilayaId)
+  } = useMunicipalities(wilayaId, selectedEducationLevel)
 
   const {
     data: institutionsData,
     isLoading: loadingInstitutions,
     isError: errorInstitutions,
     refetch: refetchInstitutions,
-  } = useInstitutionsByCommune(communeId, { enabled: !!wilayaId && !!communeId })
+  } = useInstitutionsByCommune(communeId, selectedEducationLevel, {
+    enabled: !!selectedEducationLevel && !!wilayaId && !!communeId,
+  })
 
   const institutions = institutionsData?.data || []
   const hasInstitutions = institutions.length > 0
   const noInstitutionsFound = Boolean(
-    selectedMunicipality && !loadingInstitutions && !errorInstitutions && !hasInstitutions
+    selectedEducationLevel &&
+      selectedMunicipality &&
+      !loadingInstitutions &&
+      !errorInstitutions &&
+      !hasInstitutions
   )
+
+  const educationLevelOptions =
+    educationLevels?.map((lvl) => ({
+      value: lvl.value,
+      label: isRTL
+        ? lvl.label_ar
+        : lang.startsWith('fr')
+          ? lvl.label_fr
+          : lvl.label_en,
+      badge: lvl.code,
+      keywords: [lvl.value, lvl.code, lvl.label_ar, lvl.label_fr, lvl.label_en],
+    })) || [
+      {
+        value: 'middle',
+        label: t('auth.register.educationLevels.middle', 'التعليم المتوسط (CEM)'),
+        badge: 'CEM',
+        keywords: ['middle', 'cem', 'التعليم المتوسط', 'متوسطة'],
+      },
+      {
+        value: 'secondary',
+        label: t('auth.register.educationLevels.secondary', 'التعليم الثانوي (Lycée)'),
+        badge: 'LYCEE',
+        keywords: ['secondary', 'lycee', 'التعليم الثانوي', 'ثانوية'],
+      },
+    ]
 
   const wilayaOptions =
     wilayas?.map((w) => ({
       value: w.id.toString(),
       label: isRTL ? w.name_ar || w.name : w.name,
-      badge: w.code,
+      badge:
+        typeof w.institutions_count === 'number'
+          ? `${w.code} • ${w.institutions_count}`
+          : w.code,
       keywords: [w.code, w.name, w.name_ar ?? ''].filter(Boolean),
     })) || []
 
@@ -62,6 +106,8 @@ export function LocationSection() {
     municipalities?.map((m) => ({
       value: m.id.toString(),
       label: isRTL ? m.name_ar || m.name : m.name,
+      badge:
+        typeof m.institutions_count === 'number' ? String(m.institutions_count) : undefined,
       keywords: [m.code ?? '', m.name, m.name_ar ?? ''].filter(Boolean),
     })) || []
 
@@ -84,10 +130,37 @@ export function LocationSection() {
 
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <SearchableSelectField
+          label={t('auth.register.educationLevel')}
+          placeholder={t('auth.register.selectEducationLevel')}
+          searchPlaceholder={t('auth.register.searchEducationLevel')}
+          emptyText={t('auth.register.noEducationLevelsFound')}
+          loadingText={t('common.loading')}
+          options={educationLevelOptions}
+          value={selectedEducationLevel}
+          onChange={(val) => {
+            setValue('education_level', val, { shouldValidate: true })
+            setValue('wilaya', '', { shouldValidate: false })
+            setValue('municipality', '', { shouldValidate: false })
+            setValue('institution_id', '', { shouldValidate: false })
+          }}
+          isLoading={loadingLevels}
+          isError={errorLevels}
+          errorText={t('auth.register.loadEducationLevelsError')}
+          onRetry={() => refetchLevels()}
+          retryText={t('common.retry', 'Retry')}
+          error={errors.education_level as FieldError}
+          required
+        />
+
         <SearchableSelectField
           label={t('auth.register.wilaya')}
-          placeholder={t('auth.register.selectWilaya')}
+          placeholder={
+            !selectedEducationLevel
+              ? t('auth.register.selectEducationLevelFirst')
+              : t('auth.register.selectWilaya')
+          }
           searchPlaceholder={t('auth.register.searchWilaya')}
           emptyText={t('auth.register.noWilayasFound')}
           loadingText={t('common.loading')}
@@ -103,6 +176,7 @@ export function LocationSection() {
           errorText={t('auth.register.loadWilayasError')}
           onRetry={() => refetchWilayas()}
           retryText={t('common.retry', 'Retry')}
+          disabled={!selectedEducationLevel}
           error={errors.wilaya as FieldError}
           required
         />
@@ -128,7 +202,7 @@ export function LocationSection() {
           errorText={t('auth.register.loadMunicipalitiesError')}
           onRetry={() => refetchMunicipalities()}
           retryText={t('common.retry', 'Retry')}
-          disabled={!selectedWilaya}
+          disabled={!selectedEducationLevel || !selectedWilaya}
           error={errors.municipality as FieldError | undefined}
           required
         />
@@ -153,9 +227,9 @@ export function LocationSection() {
           errorText={t('auth.register.loadInstitutionsError')}
           onRetry={() => refetchInstitutions()}
           retryText={t('common.retry', 'Retry')}
-          disabled={!selectedMunicipality || noInstitutionsFound}
+          disabled={!selectedEducationLevel || !selectedMunicipality || noInstitutionsFound}
           helperText={
-            noInstitutionsFound ? t('auth.register.noInstitutionsHint') : undefined
+            noInstitutionsFound ? t('auth.register.noInstitutionsForLevel') : undefined
           }
           error={errors.institution_id as FieldError}
           required

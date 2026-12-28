@@ -123,7 +123,18 @@
       "loadWilayasError": "تعذر تحميل قائمة الولايات.",
       "loadMunicipalitiesError": "تعذر تحميل قائمة البلديات.",
       "loadInstitutionsError": "تعذر تحميل المؤسسات التربوية.",
-      "locationHelperText": "اختر الولاية ثم البلدية لعرض المؤسسات التربوية التابعة لها فقط.",
+      "educationLevel": "المرحلة التعليمية",
+      "selectEducationLevel": "اختر المرحلة التعليمية",
+      "selectEducationLevelFirst": "اختر المرحلة التعليمية أولاً",
+      "searchEducationLevel": "ابحث عن المرحلة التعليمية...",
+      "noEducationLevelsFound": "لا توجد مراحل تعليمية",
+      "loadEducationLevelsError": "تعذر تحميل المراحل التعليمية.",
+      "noInstitutionsForLevel": "لا توجد مؤسسات تربوية مسجلة لهذه المرحلة في هذه البلدية حالياً.",
+      "educationLevels": {
+        "middle": "التعليم المتوسط (CEM)",
+        "secondary": "التعليم الثانوي (Lycée)"
+      },
+      "locationHelperText": "اختر المرحلة التعليمية أولاً، ثم الولاية والبلدية لعرض المؤسسات التربوية المطابقة فقط.",
       "institutionTypes": {
         "primary": "ابتدائي",
         "middle": "متوسط",
@@ -150,6 +161,7 @@
       "emailRequired": "البريد الإلكتروني مطلوب",
       "passwordRequired": "كلمة المرور مطلوبة",
       "wilayaRequired": "يرجى اختيار الولاية",
+      "educationLevelRequired": "يرجى اختيار المرحلة التعليمية",
       "municipalityRequired": "يرجى اختيار البلدية",
       "institutionRequired": "يرجى اختيار المؤسسة",
       "maxSubjects": "يمكنك تحديد مادتين كحد أقصى",

@@ -36,6 +36,7 @@ export function useRegisterForm() {
       password: data.password,
       password_confirmation: data.password_confirmation,
       role: data.role,
+      education_level: data.education_level,
       wilaya: data.wilaya,
       municipality: data.municipality,
       institution_id: data.institution_id,

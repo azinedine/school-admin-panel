@@ -3,6 +3,14 @@ import { apiClient } from '@/lib/api-client'
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
 
+export interface EducationLevelOption {
+  value: 'middle' | 'secondary'
+  code: string
+  label_ar: string
+  label_fr: string
+  label_en: string
+}
+
 export interface Wilaya {
   id: number
   code: string
@@ -97,12 +105,25 @@ interface CreateInstitutionData {
   is_active?: boolean
 }
 
-// Fetch all wilayas
-export function useWilayas() {
-  return useQuery<Wilaya[]>({
-    queryKey: ['wilayas'],
+// Fetch supported education levels (CEM / Lycée)
+export function useEducationLevels() {
+  return useQuery<EducationLevelOption[]>({
+    queryKey: ['education-levels'],
     queryFn: async () => {
-      const response = await apiClient.get<WilayasResponse>('/v1/wilayas')
+      const response = await apiClient.get<{ success: boolean; data: EducationLevelOption[] }>('/v1/education-levels')
+      return response.data.data
+    },
+    staleTime: 1000 * 60 * 60,
+  })
+}
+
+// Fetch all wilayas (optionally scoped by institution type for counts)
+export function useWilayas(type?: string) {
+  return useQuery<Wilaya[]>({
+    queryKey: ['wilayas', type ?? 'all'],
+    queryFn: async () => {
+      const params = type ? `?type=${encodeURIComponent(type)}` : ''
+      const response = await apiClient.get<WilayasResponse>(`/v1/wilayas${params}`)
       return response.data.data
     },
     staleTime: 1000 * 60 * 60, // 1 hour (wilayas don't change)
@@ -110,14 +131,15 @@ export function useWilayas() {
 }
 
 // Fetch municipalities (communes) for a wilaya
-export function useMunicipalities(wilayaId: number | undefined) {
+export function useMunicipalities(wilayaId: number | undefined, type?: string) {
   return useQuery<Municipality[]>({
-    queryKey: ['municipalities', wilayaId],
+    queryKey: ['municipalities', wilayaId, type ?? 'all'],
     queryFn: async () => {
-      const response = await apiClient.get<MunicipalitiesResponse>(`/v1/wilayas/${wilayaId}/communes`)
+      const params = type ? `?type=${encodeURIComponent(type)}` : ''
+      const response = await apiClient.get<MunicipalitiesResponse>(`/v1/wilayas/${wilayaId}/communes${params}`)
       return response.data.data
     },
-    enabled: !!wilayaId,
+    enabled: !!wilayaId && Number.isFinite(wilayaId),
     staleTime: 1000 * 60 * 60, // 1 hour
   })
 }
@@ -152,21 +174,26 @@ export function useInstitution(id: number) {
   })
 }
 
-// Fetch institutions by commune (server-side filtered)
-export function useInstitutionsByCommune(communeId?: number, options: { enabled?: boolean } = {}) {
+// Fetch institutions by commune and education level (server-side filtered)
+export function useInstitutionsByCommune(
+  communeId?: number,
+  type?: string,
+  options: { enabled?: boolean } = {}
+) {
   return useQuery<InstitutionsResponse>({
-    queryKey: ['institutions', 'commune', communeId],
+    queryKey: ['institutions', 'commune', communeId, type ?? 'all'],
     queryFn: async () => {
       if (!communeId) {
         return { success: true, data: [], meta: { current_page: 1, last_page: 1, per_page: 15, total: 0 } }
       }
 
+      const params = type ? `?type=${encodeURIComponent(type)}` : ''
       const response = await apiClient.get<InstitutionsResponse>(
-        `/v1/communes/${communeId}/institutions`
+        `/v1/communes/${communeId}/institutions${params}`
       )
       return response.data
     },
-    enabled: options.enabled && !!communeId,
+    enabled: options.enabled && !!communeId && Number.isFinite(communeId),
     retry: false,
   })
 }

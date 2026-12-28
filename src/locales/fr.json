@@ -129,7 +129,18 @@
       "loadWilayasError": "Impossible de charger les wilayas.",
       "loadMunicipalitiesError": "Impossible de charger les communes.",
       "loadInstitutionsError": "Impossible de charger les établissements.",
-      "locationHelperText": "Sélectionnez d'abord la wilaya puis la commune pour afficher uniquement les établissements correspondants.",
+      "educationLevel": "Cycle d'enseignement",
+      "selectEducationLevel": "Sélectionner le cycle",
+      "selectEducationLevelFirst": "Sélectionner d'abord le cycle",
+      "searchEducationLevel": "Rechercher un cycle...",
+      "noEducationLevelsFound": "Aucun cycle trouvé",
+      "loadEducationLevelsError": "Impossible de charger les cycles d'enseignement.",
+      "noInstitutionsForLevel": "Aucun établissement correspondant à ce cycle n'est enregistré dans cette commune.",
+      "educationLevels": {
+        "middle": "Enseignement Moyen (CEM)",
+        "secondary": "Enseignement Secondaire (Lycée)"
+      },
+      "locationHelperText": "Sélectionnez d'abord le cycle d'enseignement, puis la wilaya et la commune pour afficher les établissements correspondants.",
       "institutionTypes": {
         "primary": "Primaire",
         "middle": "Moyen (CEM)",
@@ -154,6 +165,7 @@
       "emailInvalid": "Veuillez entrer une adresse email valide",
       "passwordLength": "Le mot de passe doit comporter au moins 8 caractères",
       "wilayaRequired": "Veuillez sélectionner une wilaya",
+      "educationLevelRequired": "Veuillez sélectionner un cycle d'enseignement",
       "municipalityRequired": "Veuillez sélectionner une commune",
       "institutionRequired": "Veuillez sélectionner un établissement",
       "maxSubjects": "Vous ne pouvez sélectionner que jusqu'à 2 matières",

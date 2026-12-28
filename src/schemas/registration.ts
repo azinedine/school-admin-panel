@@ -14,6 +14,7 @@ export const createRegistrationSchema = (t: (key: string) => string) => {
     email: z.string().email(t('auth.validation.emailInvalid')),
     password: z.string().min(8, t('auth.validation.passwordLength')),
     password_confirmation: z.string().min(1, t('auth.validation.confirmPasswordRequired')),
+    education_level: z.enum(['middle', 'secondary'], { message: t('auth.validation.educationLevelRequired') }),
     wilaya: z.string().min(1, t('auth.validation.wilayaRequired')),
     municipality: z.string().min(1, t('auth.validation.municipalityRequired')),
     institution_id: z.string().min(1, t('auth.validation.institutionRequired')),
@@ -105,6 +106,7 @@ export interface RegistrationPayload {
   password: string
   password_confirmation: string
   role: 'student' | 'teacher' | 'admin'
+  education_level?: 'middle' | 'secondary'
   wilaya: string
   municipality: string
   institution_id: string
@@ -129,6 +131,7 @@ export interface RegistrationFormState {
   password: string
   password_confirmation: string
   role: 'admin' | 'teacher' | 'student'
+  education_level?: 'middle' | 'secondary'
   wilaya: string
   municipality: string
   institution_id: string
@@ -153,6 +156,7 @@ export const registrationDefaults: RegistrationFormState = {
   password: '',
   password_confirmation: '',
   role: 'student',
+  education_level: undefined,
   wilaya: '',
   municipality: '',
   institution_id: '',

@@ -129,7 +129,18 @@
       "loadWilayasError": "Failed to load wilayas.",
       "loadMunicipalitiesError": "Failed to load communes.",
       "loadInstitutionsError": "Failed to load educational institutions.",
-      "locationHelperText": "Select a wilaya and commune to filter and display only the educational institutions in that commune.",
+      "educationLevel": "Education Level",
+      "selectEducationLevel": "Select Education Level",
+      "selectEducationLevelFirst": "Select Education Level first",
+      "searchEducationLevel": "Search education level...",
+      "noEducationLevelsFound": "No education levels found",
+      "loadEducationLevelsError": "Failed to load education levels.",
+      "noInstitutionsForLevel": "No educational institutions matching this level are currently registered in this commune.",
+      "educationLevels": {
+        "middle": "Middle School (CEM)",
+        "secondary": "Secondary School (Lycée)"
+      },
+      "locationHelperText": "Select the education level first, then Wilaya and Commune to display matching educational institutions.",
       "institutionTypes": {
         "primary": "Primary",
         "middle": "Middle School",
@@ -156,6 +167,7 @@
       "emailRequired": "Email is required",
       "passwordRequired": "Password is required",
       "wilayaRequired": "Please select a wilaya",
+      "educationLevelRequired": "Please select an education level",
       "municipalityRequired": "Please select a municipality",
       "institutionRequired": "Please select an institution",
       "maxSubjects": "You can only select up to 2 subjects",
