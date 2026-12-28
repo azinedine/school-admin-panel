@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useFormContext, type FieldError } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { SearchableSelectField } from '@/components/ui/form-fields'
@@ -22,6 +23,18 @@ export function LocationSection() {
   const selectedWilaya = watch('wilaya')
   const selectedMunicipality = watch('municipality')
   const selectedInstitution = watch('institution_id')
+
+  const [institutionSearch, setInstitutionSearch] = useState('')
+  const [debouncedSearch, setDebouncedSearch] = useState('')
+  const [perPage, setPerPage] = useState(50)
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(institutionSearch)
+      setPerPage(50)
+    }, 300)
+    return () => clearTimeout(timer)
+  }, [institutionSearch])
 
   const wilayaId = selectedWilaya ? parseInt(selectedWilaya, 10) : undefined
   const communeId = selectedMunicipality ? parseInt(selectedMunicipality, 10) : undefined
@@ -54,16 +67,22 @@ export function LocationSection() {
     refetch: refetchInstitutions,
   } = useInstitutionsByCommune(communeId, selectedEducationLevel, {
     enabled: !!selectedEducationLevel && !!wilayaId && !!communeId,
+    search: debouncedSearch,
+    page: 1,
+    perPage,
   })
 
   const institutions = institutionsData?.data || []
+  const totalInstitutions = institutionsData?.meta?.total ?? institutions.length
+  const hasMoreInstitutions = totalInstitutions > institutions.length
   const hasInstitutions = institutions.length > 0
   const noInstitutionsFound = Boolean(
     selectedEducationLevel &&
       selectedMunicipality &&
       !loadingInstitutions &&
       !errorInstitutions &&
-      !hasInstitutions
+      !hasInstitutions &&
+      debouncedSearch === ''
   )
 
   const educationLevelOptions =
@@ -144,6 +163,8 @@ export function LocationSection() {
             setValue('wilaya', '', { shouldValidate: false })
             setValue('municipality', '', { shouldValidate: false })
             setValue('institution_id', '', { shouldValidate: false })
+            setInstitutionSearch('')
+            setDebouncedSearch('')
           }}
           isLoading={loadingLevels}
           isError={errorLevels}
@@ -170,6 +191,8 @@ export function LocationSection() {
             setValue('wilaya', val, { shouldValidate: true })
             setValue('municipality', '', { shouldValidate: false })
             setValue('institution_id', '', { shouldValidate: false })
+            setInstitutionSearch('')
+            setDebouncedSearch('')
           }}
           isLoading={loadingWilayas}
           isError={errorWilayas}
@@ -196,6 +219,8 @@ export function LocationSection() {
           onChange={(val) => {
             setValue('municipality', val, { shouldValidate: true })
             setValue('institution_id', '', { shouldValidate: false })
+            setInstitutionSearch('')
+            setDebouncedSearch('')
           }}
           isLoading={loadingMunicipalities}
           isError={errorMunicipalities}
@@ -222,6 +247,11 @@ export function LocationSection() {
           options={institutionOptions}
           value={selectedInstitution}
           onChange={(val) => setValue('institution_id', val, { shouldValidate: true })}
+          searchValue={institutionSearch}
+          onSearchChange={setInstitutionSearch}
+          hasMore={hasMoreInstitutions}
+          onLoadMore={() => setPerPage((p) => p + 50)}
+          loadMoreText={t('common.loadMore', 'Load more')}
           isLoading={loadingInstitutions}
           isError={errorInstitutions}
           errorText={t('auth.register.loadInstitutionsError')}

@@ -43,12 +43,17 @@ export interface Institution {
   name_fr?: string
   name_ar: string | null
   address: string | null
+  latitude?: number | null
+  longitude?: number | null
+  source?: string | null
+  source_reference?: string | null
   phone: string | null
   email: string | null
   type: 'primary' | 'middle' | 'secondary' | 'university' | 'vocational' | 'other'
   institution_type?: string
   is_active: boolean
   is_verified?: boolean
+  verification_status?: string
   verification_notes?: string | null
   wilaya?: Wilaya
   municipality?: Municipality
@@ -174,28 +179,101 @@ export function useInstitution(id: number) {
   })
 }
 
-// Fetch institutions by commune and education level (server-side filtered)
+// Fetch institutions by commune and education level (server-side filtered, searchable, paginated)
 export function useInstitutionsByCommune(
   communeId?: number,
   type?: string,
-  options: { enabled?: boolean } = {}
+  options: { enabled?: boolean; search?: string; page?: number; perPage?: number } = {}
 ) {
+  const { enabled = true, search = '', page = 1, perPage = 50 } = options
+
   return useQuery<InstitutionsResponse>({
-    queryKey: ['institutions', 'commune', communeId, type ?? 'all'],
+    queryKey: ['institutions', 'commune', communeId, type ?? 'all', search, page, perPage],
     queryFn: async () => {
       if (!communeId) {
-        return { success: true, data: [], meta: { current_page: 1, last_page: 1, per_page: 15, total: 0 } }
+        return { success: true, data: [], meta: { current_page: 1, last_page: 1, per_page: perPage, total: 0 } }
       }
 
-      const params = type ? `?type=${encodeURIComponent(type)}` : ''
+      const params = new URLSearchParams()
+      if (type) params.append('type', type)
+      if (search.trim()) params.append('search', search.trim())
+      params.append('page', String(page))
+      params.append('per_page', String(perPage))
+
       const response = await apiClient.get<InstitutionsResponse>(
-        `/v1/communes/${communeId}/institutions${params}`
+        `/v1/communes/${communeId}/institutions?${params.toString()}`
       )
       return response.data
     },
-    enabled: options.enabled && !!communeId && Number.isFinite(communeId),
+    enabled: enabled && !!communeId && Number.isFinite(communeId),
     retry: false,
   })
+}
+
+export interface InstitutionDataQuality {
+  summary: {
+    total_institutions: number
+    middle_count: number
+    secondary_count: number
+    unverified_count: number
+    missing_location_count: number
+    duplicate_groups_count: number
+  }
+  by_wilaya: Array<{
+    id: number
+    code: string
+    name: string
+    name_ar: string | null
+    total_institutions: number
+    middle_count: number
+    secondary_count: number
+    unverified_count: number
+  }>
+  top_communes: Array<{
+    id: number
+    name: string
+    name_ar: string | null
+    total_institutions: number
+    middle_count: number
+    secondary_count: number
+    wilaya?: { id: number; code: string; name: string; name_ar: string | null }
+  }>
+  last_sync: {
+    id: number
+    source: string
+    source_url: string | null
+    total_records: number
+    middle_count: number
+    secondary_count: number
+    created_count: number
+    updated_count: number
+    duplicate_count: number
+    unmatched_count: number
+    errors: string[] | null
+    synced_at: string
+  } | null
+  attribution: string
+}
+
+export function useInstitutionDataQuality() {
+  return useQuery<InstitutionDataQuality>({
+    queryKey: ['institutions', 'data-quality'],
+    queryFn: async () => {
+      const response = await apiClient.get<{ success: boolean; data: InstitutionDataQuality }>('/v1/institutions/data-quality')
+      return response.data.data
+    },
+  })
+}
+
+export async function exportInstitutionsDataset(filters: InstitutionFilters = {}) {
+  const params = new URLSearchParams()
+  Object.entries(filters).forEach(([key, value]) => {
+    if (value !== undefined && value !== '') {
+      params.append(key, String(value))
+    }
+  })
+  const response = await apiClient.get<{ success: boolean; data: unknown }>(`/v1/institutions/export?${params.toString()}`)
+  return response.data.data
 }
 
 // Fetch institutions by location (Wilaya + Municipality)

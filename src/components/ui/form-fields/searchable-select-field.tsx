@@ -44,6 +44,11 @@ interface SearchableSelectFieldProps {
   required?: boolean
   disabled?: boolean
   isLoading?: boolean
+  searchValue?: string
+  onSearchChange?: (value: string) => void
+  hasMore?: boolean
+  onLoadMore?: () => void
+  loadMoreText?: string
 }
 
 export function SearchableSelectField({
@@ -65,6 +70,11 @@ export function SearchableSelectField({
   required = false,
   disabled = false,
   isLoading = false,
+  searchValue,
+  onSearchChange,
+  hasMore = false,
+  onLoadMore,
+  loadMoreText = 'Load more',
 }: SearchableSelectFieldProps) {
   const [open, setOpen] = React.useState(false)
   const selectedOption = options.find((opt) => opt.value === value)
@@ -117,8 +127,12 @@ export function SearchableSelectField({
           className="w-[--radix-popover-trigger-width] min-w-[260px] p-0"
           align="start"
         >
-          <Command>
-            <CommandInput placeholder={searchPlaceholder} />
+          <Command shouldFilter={!onSearchChange}>
+            <CommandInput
+              placeholder={searchPlaceholder}
+              value={searchValue}
+              onValueChange={onSearchChange}
+            />
             <CommandList className="max-h-[260px]">
               <CommandEmpty className="py-4 px-3 text-center text-sm text-muted-foreground">
                 {emptyText}
@@ -155,6 +169,19 @@ export function SearchableSelectField({
                   )
                 })}
               </CommandGroup>
+              {hasMore && onLoadMore && (
+                <div className="p-1.5 border-t">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className="w-full text-xs"
+                    onClick={onLoadMore}
+                  >
+                    {loadMoreText}
+                  </Button>
+                </div>
+              )}
             </CommandList>
           </Command>
         </PopoverContent>

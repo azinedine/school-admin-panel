@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { Plus, Pencil, Trash2, Search, Building2, MapPin, Filter, RotateCcw, Loader2, School, AlertCircle } from 'lucide-react'
+import { Plus, Pencil, Trash2, Search, Building2, MapPin, Filter, RotateCcw, Loader2, School, AlertCircle, ShieldCheck } from 'lucide-react'
 import { ContentPage } from '@/components/layout/content-page'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -44,6 +44,7 @@ import {
 } from '@/components/ui/alert-dialog'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { FullScreenLoader } from '@/components/ui/full-screen-loader'
+import { InstitutionDataQualityCard } from '@/components/features/institutions/InstitutionDataQualityCard'
 import {
   useInstitutions,
   useWilayas,
@@ -200,6 +201,8 @@ function InstitutionsPage() {
 
   return (
     <ContentPage title={t('pages.institutions.title')} description={t('pages.institutions.description')}>
+      <InstitutionDataQualityCard />
+
       {/* Filters */}
       <Card className="mb-6">
         <CardHeader className="pb-4">
@@ -351,14 +354,36 @@ function InstitutionsPage() {
                       </Badge>
                     </TableCell>
                     <TableCell>
-                      {institution.is_active ? (
-                        <Badge variant="default">{t('common.active')}</Badge>
-                      ) : (
-                        <Badge variant="secondary">{t('common.inactive')}</Badge>
-                      )}
+                      <div className="flex flex-wrap items-center gap-1">
+                        {institution.is_active ? (
+                          <Badge variant="default">{t('common.active')}</Badge>
+                        ) : (
+                          <Badge variant="secondary">{t('common.inactive')}</Badge>
+                        )}
+                        {!institution.is_verified && (
+                          <Badge variant="outline" className="text-amber-500 border-amber-500/40">
+                            {t('pages.institutions.unverified', 'Unverified')}
+                          </Badge>
+                        )}
+                      </div>
                     </TableCell>
                     <TableCell className="text-right">
-                      <div className="flex justify-end gap-2">
+                      <div className="flex justify-end gap-1">
+                        {!institution.is_verified && (
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            title={t('pages.institutions.verify', 'Verify')}
+                            onClick={() =>
+                              updateInstitution.mutate({
+                                id: institution.id,
+                                data: { is_verified: true, verification_status: 'verified' } as never,
+                              })
+                            }
+                          >
+                            <ShieldCheck className="h-4 w-4 text-green-600" />
+                          </Button>
+                        )}
                         <Button variant="ghost" size="icon" onClick={() => openEditDialog(institution)}>
                           <Pencil className="h-4 w-4" />
                         </Button>
