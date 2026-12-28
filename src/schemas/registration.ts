@@ -20,7 +20,6 @@ export const createRegistrationSchema = (t: (key: string) => string) => {
   })
 
   const personalFields = z.object({
-    name_ar: z.string().min(1, t('auth.validation.arabicNameRequired')),
     gender: z.enum(['male', 'female'], { message: t('auth.validation.genderRequired') }),
     date_of_birth: z
       .string()
@@ -109,7 +108,6 @@ export interface RegistrationPayload {
   wilaya: string
   municipality: string
   institution_id: string
-  name_ar?: string
   gender?: 'male' | 'female'
   date_of_birth?: string
   phone?: string
@@ -134,7 +132,6 @@ export interface RegistrationFormState {
   wilaya: string
   municipality: string
   institution_id: string
-  name_ar: string
   gender?: 'male' | 'female'
   date_of_birth: string
   phone: string
@@ -159,7 +156,6 @@ export const registrationDefaults: RegistrationFormState = {
   wilaya: '',
   municipality: '',
   institution_id: '',
-  name_ar: '',
   gender: undefined,
   date_of_birth: '',
   phone: '',

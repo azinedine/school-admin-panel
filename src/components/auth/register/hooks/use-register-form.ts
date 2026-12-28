@@ -45,7 +45,6 @@ export function useRegisterForm() {
 
     if (data.role === 'teacher') {
       rolePayload = {
-        name_ar: data.name_ar.trim(),
         gender: data.gender,
         date_of_birth: data.date_of_birth,
         phone: data.phone.trim(),
@@ -55,7 +54,6 @@ export function useRegisterForm() {
       }
     } else if (data.role === 'student') {
       rolePayload = {
-        name_ar: data.name_ar.trim(),
         gender: data.gender,
         date_of_birth: data.date_of_birth,
         class: data.class,

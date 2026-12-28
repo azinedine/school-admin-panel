@@ -1,6 +1,6 @@
 import { useFormContext, type FieldError } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { DatePicker, SelectField, TextField } from '@/components/ui/form-fields'
+import { DatePicker, SelectField } from '@/components/ui/form-fields'
 
 export function PersonalInfoSection() {
   const { t } = useTranslation()
@@ -13,15 +13,7 @@ export function PersonalInfoSection() {
   ]
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <TextField
-        name="name_ar"
-        label={t('profilePage.arabicName')}
-        placeholder={t('auth.register.nameArPlaceholder')}
-        dir="rtl"
-        required
-      />
-
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <SelectField
         label={t('profilePage.gender')}
         value={gender}
