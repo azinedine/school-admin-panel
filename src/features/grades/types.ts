@@ -11,6 +11,7 @@ export interface GradeClass {
     subject: string | null
     grade_level: string | null
     academic_year: string
+    academic_year_id: number | null
     created_at: string
     updated_at: string
     students?: GradeStudent[]
@@ -56,7 +57,8 @@ export interface CreateGradeClassRequest {
     name: string
     subject?: string
     grade_level?: string
-    academic_year: string
+    academic_year?: string
+    academic_year_id?: number
 }
 
 export interface UpdateGradeClassRequest {

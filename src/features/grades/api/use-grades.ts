@@ -24,18 +24,19 @@ import type {
 // Query Keys
 export const gradeKeys = {
     all: ['grades'] as const,
-    classes: (year?: string) => [...gradeKeys.all, 'classes', year] as const,
+    classes: (year?: string, yearId?: number) => [...gradeKeys.all, 'classes', year, yearId] as const,
     class: (id: string) => [...gradeKeys.all, 'class', id] as const,
     students: (classId: string, term: number) => [...gradeKeys.all, 'students', classId, term] as const,
 }
 
 // ============ Grade Classes ============
 
-export function useGradeClasses(year?: string) {
+export function useGradeClasses(year?: string, yearId?: number) {
     return useQuery({
-        queryKey: gradeKeys.classes(year),
+        queryKey: gradeKeys.classes(year, yearId),
         queryFn: async () => {
-            const params = year ? { year } : {}
+            // Prefer the academic year id; the legacy name filter remains for accounts without academic years.
+            const params = yearId ? { academic_year_id: yearId } : year ? { year } : {}
             const { data } = await apiClient.get<{ data: GradeClass[] }>('/v1/grade-classes', { params })
             return data.data
         },

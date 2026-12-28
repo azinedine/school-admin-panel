@@ -1,10 +1,12 @@
 import { useRef, useState, useCallback, useEffect } from "react"
-import { Upload, Plus, Trash2, MoreVertical, Calendar, ChevronDown, BookOpen, Loader2, Download } from "lucide-react"
+import { Upload, Plus, Trash2, MoreVertical, ChevronDown, Repeat, BookOpen, Loader2, Download } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { useLocation } from "@tanstack/react-router"
 import { GradeSheetTable } from "@/components/grades/table/GradeSheetTable"
 import { ContentPage } from "@/components/layout/content-page"
 import { useDirection } from "@/hooks/use-direction"
+import { useAcademicYear } from "@/hooks/use-academic-year"
+import { TransitionWizard } from "@/components/academic-year/TransitionWizard"
 import { Button } from "@/components/ui/button"
 import { logger } from "@/lib/logger"
 import {
@@ -67,16 +69,20 @@ export default function GradesPage() {
   }, [])
 
   // State
-  const [selectedYear] = useState(getAcademicYear())
+  // Academic year: institution-managed (selector) with a legacy date-based fallback
+  const academicYear = useAcademicYear()
+  const selectedYear = academicYear.selected?.name ?? getAcademicYear()
+  const selectedYearId = academicYear.selected?.id
+  const [transitionOpen, setTransitionOpen] = useState(false)
   const [currentTerm] = useState<Term>(getCurrentTerm())
   const [selectedTerm, setSelectedTerm] = useState<Term>(getCurrentTerm())
   const [selectedClassId, setSelectedClassId] = useState<string | null>(null)
 
   // Determine if read-only
-  const isReadOnly = selectedTerm < currentTerm
+  const isReadOnly = selectedTerm < currentTerm || academicYear.isReadOnly
 
   // API hooks
-  const { data: classes = [], isLoading: isLoadingClasses } = useGradeClasses(selectedYear)
+  const { data: classes = [], isLoading: isLoadingClasses } = useGradeClasses(selectedYear, selectedYearId)
   const createClassMutation = useCreateGradeClass()
   const updateClassMutation = useUpdateGradeClass()
   const deleteClassMutation = useDeleteGradeClass()
@@ -228,6 +234,7 @@ export default function GradesPage() {
               subject: 'Mathematics',
               grade_level: sheetName,
               academic_year: selectedYear,
+              academic_year_id: selectedYearId,
             })
             totalClasses++
 
@@ -276,6 +283,7 @@ export default function GradesPage() {
         subject: newClassSubject || 'Mathematics',
         grade_level: newClassGrade || newClassName,
         academic_year: selectedYear,
+              academic_year_id: selectedYearId,
       })
 
       toast.success(t('pages.grades.addClass.success'))
@@ -460,24 +468,13 @@ export default function GradesPage() {
           </DropdownMenuContent>
         </DropdownMenu>
 
-        {/* Year Selector */}
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="outline" size="sm" className="gap-2 h-9">
-              <Calendar className="h-4 w-4" />
-              <span className="ltr:mr-1 rtl:ml-1">{selectedYear}</span>
-              <ChevronDown className="h-3 w-3 opacity-50" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem className="font-bold">
-              {selectedYear}
-              <span className="ltr:ml-2 rtl:mr-2 text-xs text-muted-foreground">
-                ({t('pages.grades.yearSelector.current')})
-              </span>
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        {/* Academic year transition (teachers: own classes) */}
+        {academicYear.selected?.can?.transition && !academicYear.isReadOnly && (
+          <Button variant="outline" size="sm" className="gap-2 h-9" onClick={() => setTransitionOpen(true)}>
+            <Repeat className="h-4 w-4" />
+            {t('academicYears.actions.transition', 'Year transition')}
+          </Button>
+        )}
 
         {/* Term Selector */}
         <Tabs value={String(selectedTerm)} onValueChange={(v) => setSelectedTerm(Number(v) as Term)} className="w-auto">
@@ -612,6 +609,13 @@ export default function GradesPage() {
           />
         )}
       </ContentPage>
+
+      <TransitionWizard
+        open={transitionOpen}
+        onOpenChange={setTransitionOpen}
+        years={academicYear.years}
+        defaultFromId={academicYear.selected?.id}
+      />
 
       {/* Add Class Dialog */}
       <Dialog open={addClassDialog} onOpenChange={setAddClassDialog}>
