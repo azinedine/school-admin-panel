@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import type { AxiosError } from 'axios'
-import { ArrowLeft, BookOpen, Clock, FileText, History, LayoutDashboard, Printer, ShieldAlert } from 'lucide-react'
+import { ArrowLeft, Award, BookOpen, Clock, FileText, History, LayoutDashboard, Printer, ShieldAlert } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { ContentPage } from '@/components/layout/content-page'
 import { AcademicsSection } from '@/components/student-profile/AcademicsSection'
 import { AttendanceSection } from '@/components/student-profile/AttendanceSection'
 import { BehaviorSection } from '@/components/student-profile/BehaviorSection'
+import { CompetencyProgressSection } from '@/components/student-profile/CompetencyProgressSection'
 import { DocumentsSection } from '@/components/student-profile/DocumentsSection'
 import { OverviewSection } from '@/components/student-profile/OverviewSection'
 import { TimelineSection } from '@/components/student-profile/TimelineSection'
@@ -16,6 +17,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { useStudentCompetencyProgress } from '@/features/competencies'
 import {
   useStudentAcademics,
   useStudentAttendance,
@@ -37,6 +39,7 @@ export default function StudentProfilePage({ studentId }: { studentId: string })
 
   const overviewQuery = useStudentOverview(studentId)
   const academicsQuery = useStudentAcademics(studentId, activeTab === 'academics')
+  const competenciesQuery = useStudentCompetencyProgress(studentId, activeTab === 'competencies')
   const attendanceQuery = useStudentAttendance(studentId, activeTab === 'attendance')
   const behaviorQuery = useStudentBehavior(studentId, activeTab === 'behavior')
   const documentsQuery = useStudentDocuments(studentId, activeTab === 'documents')
@@ -138,6 +141,10 @@ export default function StudentProfilePage({ studentId }: { studentId: string })
               <BookOpen className="h-4 w-4" />
               {t('studentProfile.tabs.academics', 'Academic Performance')}
             </TabsTrigger>
+            <TabsTrigger value="competencies" className="gap-1.5">
+              <Award className="h-4 w-4" />
+              {t('competencies.student.tab', 'Competencies')}
+            </TabsTrigger>
             <TabsTrigger value="attendance" className="gap-1.5">
               <Clock className="h-4 w-4" />
               {t('studentProfile.tabs.attendance', 'Attendance')}
@@ -163,6 +170,12 @@ export default function StudentProfilePage({ studentId }: { studentId: string })
           <TabsContent value="academics">
             <TabState query={academicsQuery}>
               {(data) => <AcademicsSection data={data} />}
+            </TabState>
+          </TabsContent>
+
+          <TabsContent value="competencies">
+            <TabState query={competenciesQuery}>
+              {(data) => <CompetencyProgressSection data={data} />}
             </TabState>
           </TabsContent>
 

@@ -24,6 +24,7 @@ import { Route as AuthenticatedAdminAcademicYearsRouteImport } from './routes/_a
 import { Route as AuthenticatedAdminAnnouncementsRouteImport } from './routes/_authenticated/admin/announcements'
 import { Route as AuthenticatedAdminAttendanceRouteImport } from './routes/_authenticated/admin/attendance'
 import { Route as AuthenticatedAdminClassesRouteImport } from './routes/_authenticated/admin/classes'
+import { Route as AuthenticatedAdminCompetenciesRouteImport } from './routes/_authenticated/admin/competencies'
 import { Route as AuthenticatedAdminDashboardRouteImport } from './routes/_authenticated/admin/dashboard'
 import { Route as AuthenticatedAdminGradesRouteImport } from './routes/_authenticated/admin/grades'
 import { Route as AuthenticatedAdminMessagesRouteImport } from './routes/_authenticated/admin/messages'
@@ -70,6 +71,7 @@ import { Route as AuthenticatedSuperAdminUsersRouteImport } from './routes/_auth
 import { Route as AuthenticatedTeacherAnnouncementsRouteImport } from './routes/_authenticated/teacher/announcements'
 import { Route as AuthenticatedTeacherAttendanceRouteImport } from './routes/_authenticated/teacher/attendance'
 import { Route as AuthenticatedTeacherClassesRouteImport } from './routes/_authenticated/teacher/classes'
+import { Route as AuthenticatedTeacherCompetenciesRouteImport } from './routes/_authenticated/teacher/competencies'
 import { Route as AuthenticatedTeacherDashboardRouteImport } from './routes/_authenticated/teacher/dashboard'
 import { Route as AuthenticatedTeacherExamsRouteImport } from './routes/_authenticated/teacher/exams'
 import { Route as AuthenticatedTeacherGradesRouteImport } from './routes/_authenticated/teacher/grades'
@@ -167,6 +169,12 @@ const AuthenticatedAdminClassesRoute =
   AuthenticatedAdminClassesRouteImport.update({
     id: '/classes',
     path: '/classes',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminCompetenciesRoute =
+  AuthenticatedAdminCompetenciesRouteImport.update({
+    id: '/competencies',
+    path: '/competencies',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
 const AuthenticatedAdminDashboardRoute =
@@ -444,6 +452,12 @@ const AuthenticatedTeacherClassesRoute =
     path: '/classes',
     getParentRoute: () => AuthenticatedTeacherRouteRoute,
   } as any)
+const AuthenticatedTeacherCompetenciesRoute =
+  AuthenticatedTeacherCompetenciesRouteImport.update({
+    id: '/competencies',
+    path: '/competencies',
+    getParentRoute: () => AuthenticatedTeacherRouteRoute,
+  } as any)
 const AuthenticatedTeacherDashboardRoute =
   AuthenticatedTeacherDashboardRouteImport.update({
     id: '/dashboard',
@@ -555,6 +569,7 @@ export interface FileRoutesByFullPath {
   '/admin/announcements': typeof AuthenticatedAdminAnnouncementsRoute
   '/admin/attendance': typeof AuthenticatedAdminAttendanceRoute
   '/admin/classes': typeof AuthenticatedAdminClassesRoute
+  '/admin/competencies': typeof AuthenticatedAdminCompetenciesRoute
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/admin/grades': typeof AuthenticatedAdminGradesRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
@@ -600,6 +615,7 @@ export interface FileRoutesByFullPath {
   '/teacher/announcements': typeof AuthenticatedTeacherAnnouncementsRoute
   '/teacher/attendance': typeof AuthenticatedTeacherAttendanceRoute
   '/teacher/classes': typeof AuthenticatedTeacherClassesRoute
+  '/teacher/competencies': typeof AuthenticatedTeacherCompetenciesRoute
   '/teacher/dashboard': typeof AuthenticatedTeacherDashboardRoute
   '/teacher/exams': typeof AuthenticatedTeacherExamsRoute
   '/teacher/grades': typeof AuthenticatedTeacherGradesRoute
@@ -633,6 +649,7 @@ export interface FileRoutesByTo {
   '/admin/announcements': typeof AuthenticatedAdminAnnouncementsRoute
   '/admin/attendance': typeof AuthenticatedAdminAttendanceRoute
   '/admin/classes': typeof AuthenticatedAdminClassesRoute
+  '/admin/competencies': typeof AuthenticatedAdminCompetenciesRoute
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/admin/grades': typeof AuthenticatedAdminGradesRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
@@ -678,6 +695,7 @@ export interface FileRoutesByTo {
   '/teacher/announcements': typeof AuthenticatedTeacherAnnouncementsRoute
   '/teacher/attendance': typeof AuthenticatedTeacherAttendanceRoute
   '/teacher/classes': typeof AuthenticatedTeacherClassesRoute
+  '/teacher/competencies': typeof AuthenticatedTeacherCompetenciesRoute
   '/teacher/dashboard': typeof AuthenticatedTeacherDashboardRoute
   '/teacher/exams': typeof AuthenticatedTeacherExamsRoute
   '/teacher/grades': typeof AuthenticatedTeacherGradesRoute
@@ -713,6 +731,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/announcements': typeof AuthenticatedAdminAnnouncementsRoute
   '/_authenticated/admin/attendance': typeof AuthenticatedAdminAttendanceRoute
   '/_authenticated/admin/classes': typeof AuthenticatedAdminClassesRoute
+  '/_authenticated/admin/competencies': typeof AuthenticatedAdminCompetenciesRoute
   '/_authenticated/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/_authenticated/admin/grades': typeof AuthenticatedAdminGradesRoute
   '/_authenticated/admin/messages': typeof AuthenticatedAdminMessagesRoute
@@ -758,6 +777,7 @@ export interface FileRoutesById {
   '/_authenticated/teacher/announcements': typeof AuthenticatedTeacherAnnouncementsRoute
   '/_authenticated/teacher/attendance': typeof AuthenticatedTeacherAttendanceRoute
   '/_authenticated/teacher/classes': typeof AuthenticatedTeacherClassesRoute
+  '/_authenticated/teacher/competencies': typeof AuthenticatedTeacherCompetenciesRoute
   '/_authenticated/teacher/dashboard': typeof AuthenticatedTeacherDashboardRoute
   '/_authenticated/teacher/exams': typeof AuthenticatedTeacherExamsRoute
   '/_authenticated/teacher/grades': typeof AuthenticatedTeacherGradesRoute
@@ -793,6 +813,7 @@ export interface FileRouteTypes {
     | '/admin/announcements'
     | '/admin/attendance'
     | '/admin/classes'
+    | '/admin/competencies'
     | '/admin/dashboard'
     | '/admin/grades'
     | '/admin/messages'
@@ -838,6 +859,7 @@ export interface FileRouteTypes {
     | '/teacher/announcements'
     | '/teacher/attendance'
     | '/teacher/classes'
+    | '/teacher/competencies'
     | '/teacher/dashboard'
     | '/teacher/exams'
     | '/teacher/grades'
@@ -871,6 +893,7 @@ export interface FileRouteTypes {
     | '/admin/announcements'
     | '/admin/attendance'
     | '/admin/classes'
+    | '/admin/competencies'
     | '/admin/dashboard'
     | '/admin/grades'
     | '/admin/messages'
@@ -916,6 +939,7 @@ export interface FileRouteTypes {
     | '/teacher/announcements'
     | '/teacher/attendance'
     | '/teacher/classes'
+    | '/teacher/competencies'
     | '/teacher/dashboard'
     | '/teacher/exams'
     | '/teacher/grades'
@@ -950,6 +974,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/announcements'
     | '/_authenticated/admin/attendance'
     | '/_authenticated/admin/classes'
+    | '/_authenticated/admin/competencies'
     | '/_authenticated/admin/dashboard'
     | '/_authenticated/admin/grades'
     | '/_authenticated/admin/messages'
@@ -995,6 +1020,7 @@ export interface FileRouteTypes {
     | '/_authenticated/teacher/announcements'
     | '/_authenticated/teacher/attendance'
     | '/_authenticated/teacher/classes'
+    | '/_authenticated/teacher/competencies'
     | '/_authenticated/teacher/dashboard'
     | '/_authenticated/teacher/exams'
     | '/_authenticated/teacher/grades'
@@ -1127,6 +1153,13 @@ declare module '@tanstack/react-router' {
       path: '/classes'
       fullPath: '/admin/classes'
       preLoaderRoute: typeof AuthenticatedAdminClassesRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/competencies': {
+      id: '/_authenticated/admin/competencies'
+      path: '/competencies'
+      fullPath: '/admin/competencies'
+      preLoaderRoute: typeof AuthenticatedAdminCompetenciesRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
     '/_authenticated/admin/dashboard': {
@@ -1451,6 +1484,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTeacherClassesRouteImport
       parentRoute: typeof AuthenticatedTeacherRouteRoute
     }
+    '/_authenticated/teacher/competencies': {
+      id: '/_authenticated/teacher/competencies'
+      path: '/competencies'
+      fullPath: '/teacher/competencies'
+      preLoaderRoute: typeof AuthenticatedTeacherCompetenciesRouteImport
+      parentRoute: typeof AuthenticatedTeacherRouteRoute
+    }
     '/_authenticated/teacher/dashboard': {
       id: '/_authenticated/teacher/dashboard'
       path: '/dashboard'
@@ -1571,6 +1611,7 @@ interface AuthenticatedAdminRouteRouteChildren {
   AuthenticatedAdminAnnouncementsRoute: typeof AuthenticatedAdminAnnouncementsRoute
   AuthenticatedAdminAttendanceRoute: typeof AuthenticatedAdminAttendanceRoute
   AuthenticatedAdminClassesRoute: typeof AuthenticatedAdminClassesRoute
+  AuthenticatedAdminCompetenciesRoute: typeof AuthenticatedAdminCompetenciesRoute
   AuthenticatedAdminDashboardRoute: typeof AuthenticatedAdminDashboardRoute
   AuthenticatedAdminGradesRoute: typeof AuthenticatedAdminGradesRoute
   AuthenticatedAdminMessagesRoute: typeof AuthenticatedAdminMessagesRoute
@@ -1590,6 +1631,7 @@ const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren
     AuthenticatedAdminAnnouncementsRoute: AuthenticatedAdminAnnouncementsRoute,
     AuthenticatedAdminAttendanceRoute: AuthenticatedAdminAttendanceRoute,
     AuthenticatedAdminClassesRoute: AuthenticatedAdminClassesRoute,
+    AuthenticatedAdminCompetenciesRoute: AuthenticatedAdminCompetenciesRoute,
     AuthenticatedAdminDashboardRoute: AuthenticatedAdminDashboardRoute,
     AuthenticatedAdminGradesRoute: AuthenticatedAdminGradesRoute,
     AuthenticatedAdminMessagesRoute: AuthenticatedAdminMessagesRoute,
@@ -1719,6 +1761,7 @@ interface AuthenticatedTeacherRouteRouteChildren {
   AuthenticatedTeacherAnnouncementsRoute: typeof AuthenticatedTeacherAnnouncementsRoute
   AuthenticatedTeacherAttendanceRoute: typeof AuthenticatedTeacherAttendanceRoute
   AuthenticatedTeacherClassesRoute: typeof AuthenticatedTeacherClassesRoute
+  AuthenticatedTeacherCompetenciesRoute: typeof AuthenticatedTeacherCompetenciesRoute
   AuthenticatedTeacherDashboardRoute: typeof AuthenticatedTeacherDashboardRoute
   AuthenticatedTeacherExamsRoute: typeof AuthenticatedTeacherExamsRoute
   AuthenticatedTeacherGradesRoute: typeof AuthenticatedTeacherGradesRoute
@@ -1740,6 +1783,8 @@ const AuthenticatedTeacherRouteRouteChildren: AuthenticatedTeacherRouteRouteChil
       AuthenticatedTeacherAnnouncementsRoute,
     AuthenticatedTeacherAttendanceRoute: AuthenticatedTeacherAttendanceRoute,
     AuthenticatedTeacherClassesRoute: AuthenticatedTeacherClassesRoute,
+    AuthenticatedTeacherCompetenciesRoute:
+      AuthenticatedTeacherCompetenciesRoute,
     AuthenticatedTeacherDashboardRoute: AuthenticatedTeacherDashboardRoute,
     AuthenticatedTeacherExamsRoute: AuthenticatedTeacherExamsRoute,
     AuthenticatedTeacherGradesRoute: AuthenticatedTeacherGradesRoute,

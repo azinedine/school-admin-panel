@@ -10,6 +10,7 @@ import {
   CreditCard,
   ClipboardList,
   GraduationCap,
+  Award,
   Shield,
   Database,
   Lock as LockIcon,
@@ -170,6 +171,11 @@ export const TEACHER_SIDEBAR: NavGroup[] = [
         icon: GraduationCap,
       },
       {
+        title: 'nav.competencies',
+        url: '/teacher/competencies',
+        icon: Award,
+      },
+      {
         title: 'nav.homework',
         url: '/teacher/homework',
         icon: ClipboardList,
@@ -236,6 +242,11 @@ export const ADMIN_SIDEBAR: NavGroup[] = [
         title: 'nav.classes',
         url: '/admin/classes',
         icon: BookOpen,
+      },
+      {
+        title: 'nav.competencies',
+        url: '/admin/competencies',
+        icon: Award,
       },
       {
         title: 'nav.students',

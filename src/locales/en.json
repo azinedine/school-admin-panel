@@ -203,7 +203,8 @@
     "whatsNew": "What's New",
     "settings": "Settings",
     "profile": "Profile",
-    "academicYears": "Academic years"
+    "academicYears": "Academic years",
+    "competencies": "Competencies"
   },
   "profilePage": {
     "title": "User Profile",
@@ -1324,6 +1325,187 @@
       "report": "Disciplinary report #{{num}}",
       "document": "Document uploaded: {{title}}",
       "reviewIssue": "Weekly review alert: {{type}}"
+    }
+  },
+  "competencies": {
+    "levels": {
+      "non_acquired": "Non Acquired",
+      "in_progress": "In Progress",
+      "acquired": "Acquired",
+      "mastered": "Mastered"
+    },
+    "framework": {
+      "title": "Competency Curriculum",
+      "description": "Configure learning domains, competencies, objectives, and assessment criteria by subject and level.",
+      "newDomain": "New Learning Domain",
+      "level": "Level",
+      "empty": "No learning domains configured yet. Add one to start building your curriculum.",
+      "addCompetency": "Competency",
+      "noCompetencies": "No competencies in this domain yet.",
+      "competency": "Competency",
+      "objective": "Objective",
+      "criterion": "Criterion",
+      "objectives": "Learning Objectives",
+      "criteria": "Assessment Criteria",
+      "domainCreated": "Learning domain created",
+      "compCreated": "Competency created",
+      "nameFrEn": "Name (FR/EN)",
+      "nameAr": "Name (Arabic)",
+      "code": "Code (optional)",
+      "titleFrEn": "Title (FR/EN)",
+      "titleAr": "Title (Arabic)",
+      "addObjective": "Add Learning Objective",
+      "addCriterion": "Add Assessment Criterion"
+    },
+    "workspace": {
+      "title": "Competency Tracking",
+      "description": "Evaluate student competencies, monitor acquisition rates, and manage remediation activities.",
+      "pickCompetency": "Select competency",
+      "noClass": "Create or select a class first to evaluate competencies.",
+      "tabEvaluate": "Evaluate",
+      "tabAnalytics": "Class Analytics",
+      "tabRemediation": "Remediation",
+      "noCompetencies": "No competencies configured for this subject yet. Ask an administrator to configure them."
+    },
+    "evaluate": {
+      "gridTitle": "Student Competency Evaluation",
+      "gridDesc": "Evaluate multiple students and save in bulk. Edits are recorded in the audit trail.",
+      "setAll": "Set all students...",
+      "reasonPlaceholder": "Edit reason (optional)",
+      "saveBulk": "Save All",
+      "saved": "Evaluations saved",
+      "selectAtLeastOne": "Select a level for at least one student.",
+      "noStudents": "No students in this class.",
+      "level": "Acquisition Level",
+      "observation": "Observation",
+      "obsPlaceholder": "Individual observation...",
+      "history": "Audit",
+      "auditTitle": "Evaluation Audit Trail",
+      "reason": "Reason"
+    },
+    "analytics": {
+      "printReport": "Print Class Report",
+      "evaluatedCount": "Competencies Evaluated",
+      "avgAcquisition": "Avg. Acquisition Rate",
+      "lowAcquisition": "Low Acquisition (<50%)",
+      "studentsNeedingRemediation": "Students Needing Remediation",
+      "chartTitle": "Competency Acquisition Percentages",
+      "chartDesc": "Percentage of students at Acquired or Mastered level",
+      "empty": "No evaluations recorded for this term yet.",
+      "breakdownTitle": "Competency Acquisition Breakdown",
+      "rate": "Rate",
+      "remediationListTitle": "Students Requiring Remediation",
+      "remediationListDesc": "Students with competencies at Non Acquired or In Progress",
+      "noRemediationNeeded": "No students currently require remediation for this term."
+    },
+    "remediation": {
+      "title": "Remediation Activities",
+      "description": "Create targeted remediation activities linked to competencies and track student progress afterwards.",
+      "newActivity": "New Remediation",
+      "empty": "No remediation activities created for this class yet.",
+      "created": "Remediation activity created",
+      "progressUpdated": "Post-remediation progress saved",
+      "before": "Before",
+      "after": "After",
+      "activityTitle": "Activity Title",
+      "selectStudents": "Students",
+      "statuses": {
+        "planned": "Planned",
+        "in_progress": "In Progress",
+        "completed": "Completed"
+      }
+    },
+    "student": {
+      "tab": "Competencies",
+      "printReport": "Print Competency Report",
+      "totalEvaluated": "Evaluated",
+      "difficultiesTitle": "Identified Learning Difficulties",
+      "difficultiesDesc": "Competencies currently at Non Acquired or In Progress level",
+      "progressTitle": "Competency Acquisition Over Time",
+      "progressDesc": "Comparison across trimesters and academic years",
+      "empty": "No competency evaluations recorded for this student yet.",
+      "timeline": "Progression",
+      "currentLevel": "Current Level"
+    }
+  },
+  "adminDashboard": {
+    "title": "Institutional Dashboard",
+    "description": "Real-time overview of students, attendance, academic performance, and operations.",
+    "loadError": "Could not load dashboard metrics.",
+    "common": {
+      "students": "students",
+      "classes": "classes"
+    },
+    "sections": {
+      "general": "General Statistics",
+      "attendance": "Attendance Monitoring",
+      "academic": "Academic Analytics",
+      "administrative": "Administrative Overview"
+    },
+    "kpi": {
+      "students": "Total Students",
+      "teachers": "Total Teachers",
+      "classes": "Total Classes",
+      "activeYear": "Active Year",
+      "noActiveYear": "Not configured",
+      "attendanceRate": "Attendance Rate",
+      "avgPerformance": "Avg. Performance",
+      "noData": "No records yet",
+      "noGrades": "No graded terms"
+    },
+    "attendance": {
+      "trendsTitle": "Absence & Tardiness Trends",
+      "trendsDesc": "Daily absences, justified absences, and late arrivals",
+      "todayAbsences": "Today absences: {{count}}",
+      "todayLate": "Today late: {{count}}",
+      "noTrends": "No attendance records recorded yet.",
+      "highAbsenceTitle": "Classes with High Absences",
+      "highAbsenceDesc": "Ordered by absences per student",
+      "noClassAbsences": "No class absences recorded."
+    },
+    "academic": {
+      "byClassTitle": "Performance by Class (/20)",
+      "noGrades": "No graded classes yet.",
+      "trimesterTitle": "Trimester Comparisons",
+      "trimesterDesc": "Institution-wide average and passing rate per term",
+      "passingRate": "Pass %",
+      "supportTitle": "Students Requiring Academic Support",
+      "supportDesc": "Students with average below 10/20 or non-acquired competencies",
+      "noSupportNeeded": "No students currently flagged for academic support.",
+      "weakCompetencies": "Non-acquired Competencies"
+    },
+    "pending": {
+      "reviewAlerts": "Unresolved Review Alerts",
+      "draftReports": "Draft Disciplinary Reports",
+      "unjustifiedAbsences": "Unjustified Absences",
+      "draftYears": "Draft Academic Years"
+    },
+    "admin": {
+      "recentEnrollments": "Recent Enrollments",
+      "noEnrollments": "No enrollments yet.",
+      "teacherAssignments": "Teacher Assignments",
+      "noTeachers": "No teachers in this institution.",
+      "noSubjects": "No subject",
+      "recentActivity": "Recent Activity Logs",
+      "noActivity": "No recent activity recorded."
+    },
+    "activity": {
+      "year_transition": "Year Transition",
+      "student_transfer": "Class Transfer",
+      "disciplinary_report": "Disciplinary Report",
+      "document_upload": "Document Uploaded"
+    },
+    "notifications": {
+      "title": "Alerts & Pending Notifications",
+      "codes": {
+        "NO_ACTIVE_YEAR": "No active academic year configured",
+        "DRAFT_YEARS_PENDING": "{{count}} draft academic year(s) pending activation",
+        "DRAFT_REPORTS_PENDING": "{{count}} draft disciplinary report(s) pending",
+        "TODAY_ABSENCES": "{{count}} absence(s) recorded today",
+        "UNJUSTIFIED_ABSENCES": "{{count}} unjustified absence(s)",
+        "STUDENTS_LOW_PERFORMANCE": "{{count}} student(s) requiring academic support",
+        "OPEN_REVIEW_ALERTS": "{{count}} unresolved weekly review alert(s)"
+      }
     }
   }
 }

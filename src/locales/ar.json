@@ -197,7 +197,8 @@
     "whatsNew": "ما الجديد",
     "settings": "الإعدادات",
     "profile": "الملف الشخصي",
-    "academicYears": "السنوات الدراسية"
+    "academicYears": "السنوات الدراسية",
+    "competencies": "الكفاءات"
   },
   "profilePage": {
     "title": "الملف الشخصي",
@@ -1325,6 +1326,187 @@
       "report": "تقرير تأديبي رقم {{num}}",
       "document": "رفع وثيقة: {{title}}",
       "reviewIssue": "تنبيه متابعة أسبوعية: {{type}}"
+    }
+  },
+  "competencies": {
+    "levels": {
+      "non_acquired": "غير مكتسبة",
+      "in_progress": "في طور الاكتساب",
+      "acquired": "مكتسبة",
+      "mastered": "متحكم فيها"
+    },
+    "framework": {
+      "title": "مرجعية الكفاءات",
+      "description": "إعداد ميادين التعلم والكفاءات والأهداف ومعايير التقييم حسب المادة والمستوى.",
+      "newDomain": "ميدان تعلم جديد",
+      "level": "المستوى",
+      "empty": "لا توجد ميادين تعلم مبرمجة بعد. أضف ميداناً للبدء.",
+      "addCompetency": "كفاءة",
+      "noCompetencies": "لا توجد كفاءات في هذا الميدان بعد.",
+      "competency": "الكفاءة",
+      "objective": "هدف",
+      "criterion": "معيار",
+      "objectives": "أهداف التعلم",
+      "criteria": "معايير التقييم",
+      "domainCreated": "تم إنشاء ميدان التعلم",
+      "compCreated": "تم إنشاء الكفاءة",
+      "nameFrEn": "الاسم (فرنسي/إنجليزي)",
+      "nameAr": "الاسم (بالعربية)",
+      "code": "الرمز (اختياري)",
+      "titleFrEn": "العنوان (فرنسي/إنجليزي)",
+      "titleAr": "العنوان (بالعربية)",
+      "addObjective": "إضافة هدف تعلم",
+      "addCriterion": "إضافة معيار تقييم"
+    },
+    "workspace": {
+      "title": "متابعة الكفاءات",
+      "description": "تقييم كفاءات التلاميذ ومتابعة نسب الاكتساب وإدارة أنشطة المعالجة البيداغوجية.",
+      "pickCompetency": "اختر كفاءة",
+      "noClass": "أنشئ أو اختر قسماً أولاً لتقييم الكفاءات.",
+      "tabEvaluate": "التقييم",
+      "tabAnalytics": "تحليلات القسم",
+      "tabRemediation": "المعالجة البيداغوجية",
+      "noCompetencies": "لا توجد كفاءات مبرمجة لهذه المادة بعد. اطلب من الإدارة إضافتها."
+    },
+    "evaluate": {
+      "gridTitle": "تقييم كفاءات التلاميذ",
+      "gridDesc": "قيّم التلاميذ واحفظ دفعة واحدة مع تسجيل سجل التعديلات.",
+      "setAll": "تعيين للجميع...",
+      "reasonPlaceholder": "سبب التعديل (اختياري)",
+      "saveBulk": "حفظ الكل",
+      "saved": "تم حفظ التقييمات",
+      "selectAtLeastOne": "اختر مستوى لتلميذ واحد على الأقل.",
+      "noStudents": "لا يوجد تلاميذ في هذا القسم.",
+      "level": "مستوى الاكتساب",
+      "observation": "ملاحظة",
+      "obsPlaceholder": "ملاحظة فردية...",
+      "history": "السجل",
+      "auditTitle": "سجل تعديلات التقييم",
+      "reason": "السبب"
+    },
+    "analytics": {
+      "printReport": "طباعة تقرير القسم",
+      "evaluatedCount": "الكفاءات المقيمة",
+      "avgAcquisition": "متوسط نسبة الاكتساب",
+      "lowAcquisition": "اكتساب منخفض (<50%)",
+      "studentsNeedingRemediation": "تلاميذ بحاجة لمعالجة",
+      "chartTitle": "نسب اكتساب الكفاءات",
+      "chartDesc": "نسبة التلاميذ في مستوى مكتسبة أو متحكم فيها",
+      "empty": "لا توجد تقييمات مسجلة لهذا الفصل بعد.",
+      "breakdownTitle": "تفصيل اكتساب الكفاءات",
+      "rate": "النسبة",
+      "remediationListTitle": "التلاميذ المعنيون بالمعالجة البيداغوجية",
+      "remediationListDesc": "التلاميذ بمستوى غير مكتسبة أو في طور الاكتساب",
+      "noRemediationNeeded": "لا يوجد تلاميذ بحاجة لمعالجة في هذا الفصل."
+    },
+    "remediation": {
+      "title": "أنشطة المعالجة البيداغوجية",
+      "description": "أنشئ أنشطة معالجة مرتبطة بالكفاءات وتابع تطور التلاميذ بعدها.",
+      "newActivity": "نشاط معالجة جديد",
+      "empty": "لم يتم إنشاء أنشطة معالجة لهذا القسم بعد.",
+      "created": "تم إنشاء نشاط المعالجة",
+      "progressUpdated": "تم حفظ التقدم بعد المعالجة",
+      "before": "قبل",
+      "after": "بعد",
+      "activityTitle": "عنوان النشاط",
+      "selectStudents": "التلاميذ",
+      "statuses": {
+        "planned": "مبرمج",
+        "in_progress": "قيد التنفيذ",
+        "completed": "مكتمل"
+      }
+    },
+    "student": {
+      "tab": "الكفاءات",
+      "printReport": "طباعة كشف الكفاءات",
+      "totalEvaluated": "المقيمة",
+      "difficultiesTitle": "صعوبات التعلم المرصودة",
+      "difficultiesDesc": "الكفاءات التي لا تزال غير مكتسبة أو في طور الاكتساب",
+      "progressTitle": "تطور اكتساب الكفاءات عبر الزمن",
+      "progressDesc": "مقارنة عبر الفصول والسنوات الدراسية",
+      "empty": "لا توجد تقييمات كفاءات مسجلة لهذا التلميذ بعد.",
+      "timeline": "التطور",
+      "currentLevel": "المستوى الحالي"
+    }
+  },
+  "adminDashboard": {
+    "title": "لوحة قيادة المؤسسة",
+    "description": "نظرة شاملة ومباشرة على التلاميذ والمواظبة والنتائج الدراسية والعمليات الإدارية.",
+    "loadError": "تعذر تحميل مؤشرات لوحة القيادة.",
+    "common": {
+      "students": "تلميذ",
+      "classes": "أقسام"
+    },
+    "sections": {
+      "general": "الإحصائيات العامة",
+      "attendance": "متابعة المواظبة والغياب",
+      "academic": "التحليلات الأكاديمية",
+      "administrative": "النظرة الإدارية"
+    },
+    "kpi": {
+      "students": "إجمالي التلاميذ",
+      "teachers": "إجمالي الأساتذة",
+      "classes": "إجمالي الأقسام",
+      "activeYear": "السنة النشطة",
+      "noActiveYear": "غير مفعّلة",
+      "attendanceRate": "نسبة الحضور",
+      "avgPerformance": "المعدل العام",
+      "noData": "لا توجد بيانات",
+      "noGrades": "لا توجد فصول منقوطة"
+    },
+    "attendance": {
+      "trendsTitle": "اتجاهات الغياب والتأخر",
+      "trendsDesc": "الغيابات اليومية والمبررة والتأخرات",
+      "todayAbsences": "غيابات اليوم: {{count}}",
+      "todayLate": "تأخرات اليوم: {{count}}",
+      "noTrends": "لا توجد سجلات مواظبة بعد.",
+      "highAbsenceTitle": "الأقسام الأكثر غياباً",
+      "highAbsenceDesc": "مرتبة حسب معدل الغياب لكل تلميذ",
+      "noClassAbsences": "لا توجد غيابات مسجلة للأقسام."
+    },
+    "academic": {
+      "byClassTitle": "الأداء حسب القسم (/20)",
+      "noGrades": "لا توجد أقسام منقوطة بعد.",
+      "trimesterTitle": "مقارنة الفصول الدراسية",
+      "trimesterDesc": "المعدل العام ونسبة النجاح لكل فصل",
+      "passingRate": "نسبة النجاح %",
+      "supportTitle": "التلاميذ المحتاجون لدعم دراسي",
+      "supportDesc": "تلاميذ بمعدل أقل من 10/20 أو كفاءات غير مكتسبة",
+      "noSupportNeeded": "لا يوجد تلاميذ مرصودون للدعم الدراسي حالياً.",
+      "weakCompetencies": "كفاءات غير مكتسبة"
+    },
+    "pending": {
+      "reviewAlerts": "تنبيهات متابعة مفتوحة",
+      "draftReports": "تقارير تأديبية مسودة",
+      "unjustifiedAbsences": "غيابات غير مبررة",
+      "draftYears": "سنوات دراسية مسودة"
+    },
+    "admin": {
+      "recentEnrollments": "التسجيلات الحديثة",
+      "noEnrollments": "لا توجد تسجيلات بعد.",
+      "teacherAssignments": "توزيع الأساتذة",
+      "noTeachers": "لا يوجد أساتذة في هذه المؤسسة.",
+      "noSubjects": "بدون مادة",
+      "recentActivity": "سجل النشاط الأخير",
+      "noActivity": "لا يوجد نشاط مسجل مؤخراً."
+    },
+    "activity": {
+      "year_transition": "انتقال سنة دراسية",
+      "student_transfer": "تحويل قسم",
+      "disciplinary_report": "تقرير تأديبي",
+      "document_upload": "رفع وثيقة"
+    },
+    "notifications": {
+      "title": "التنبيهات والإشعارات المعلقة",
+      "codes": {
+        "NO_ACTIVE_YEAR": "لم يتم تفعيل سنة دراسية نشطة",
+        "DRAFT_YEARS_PENDING": "{{count}} سنة دراسية مسودة بانتظار التفعيل",
+        "DRAFT_REPORTS_PENDING": "{{count}} تقرير تأديبي مسودة بانتظار المراجعة",
+        "TODAY_ABSENCES": "{{count}} غياب مسجل اليوم",
+        "UNJUSTIFIED_ABSENCES": "{{count}} غياب غير مبرر",
+        "STUDENTS_LOW_PERFORMANCE": "{{count}} تلميذ بحاجة لدعم دراسي",
+        "OPEN_REVIEW_ALERTS": "{{count}} تنبيه متابعة أسبوعية غير محلول"
+      }
     }
   }
 }

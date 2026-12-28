@@ -188,7 +188,8 @@
     "whatsNew": "Nouveautés",
     "settings": "Paramètres",
     "profile": "Profil",
-    "academicYears": "Années scolaires"
+    "academicYears": "Années scolaires",
+    "competencies": "Compétences"
   },
   "profilePage": {
     "title": "Profil utilisateur",
@@ -1316,6 +1317,187 @@
       "report": "Rapport disciplinaire n°{{num}}",
       "document": "Document importé : {{title}}",
       "reviewIssue": "Alerte suivi hebdomadaire : {{type}}"
+    }
+  },
+  "competencies": {
+    "levels": {
+      "non_acquired": "Non acquise",
+      "in_progress": "En cours d'acquisition",
+      "acquired": "Acquise",
+      "mastered": "Maîtrisée"
+    },
+    "framework": {
+      "title": "Référentiel des compétences",
+      "description": "Configurer les domaines d'apprentissage, compétences, objectifs et critères par matière et niveau.",
+      "newDomain": "Nouveau domaine",
+      "level": "Niveau",
+      "empty": "Aucun domaine configuré. Ajoutez-en un pour démarrer.",
+      "addCompetency": "Compétence",
+      "noCompetencies": "Aucune compétence dans ce domaine.",
+      "competency": "Compétence",
+      "objective": "Objectif",
+      "criterion": "Critère",
+      "objectives": "Objectifs d'apprentissage",
+      "criteria": "Critères d'évaluation",
+      "domainCreated": "Domaine créé",
+      "compCreated": "Compétence créée",
+      "nameFrEn": "Nom (FR/EN)",
+      "nameAr": "Nom (Arabe)",
+      "code": "Code (optionnel)",
+      "titleFrEn": "Titre (FR/EN)",
+      "titleAr": "Titre (Arabe)",
+      "addObjective": "Ajouter un objectif",
+      "addCriterion": "Ajouter un critère"
+    },
+    "workspace": {
+      "title": "Suivi des compétences",
+      "description": "Évaluer les compétences des élèves, suivre les taux d'acquisition et gérer la remédiation.",
+      "pickCompetency": "Choisir une compétence",
+      "noClass": "Créez ou sélectionnez d'abord une classe.",
+      "tabEvaluate": "Évaluer",
+      "tabAnalytics": "Analyses de classe",
+      "tabRemediation": "Remédiation",
+      "noCompetencies": "Aucune compétence configurée pour cette matière."
+    },
+    "evaluate": {
+      "gridTitle": "Évaluation des compétences",
+      "gridDesc": "Évaluez plusieurs élèves et enregistrez en lot avec traçabilité.",
+      "setAll": "Appliquer à tous...",
+      "reasonPlaceholder": "Motif de modification (optionnel)",
+      "saveBulk": "Enregistrer tout",
+      "saved": "Évaluations enregistrées",
+      "selectAtLeastOne": "Sélectionnez un niveau pour au moins un élève.",
+      "noStudents": "Aucun élève dans cette classe.",
+      "level": "Niveau d'acquisition",
+      "observation": "Observation",
+      "obsPlaceholder": "Observation individuelle...",
+      "history": "Historique",
+      "auditTitle": "Historique des modifications",
+      "reason": "Motif"
+    },
+    "analytics": {
+      "printReport": "Imprimer le rapport de classe",
+      "evaluatedCount": "Compétences évaluées",
+      "avgAcquisition": "Taux moyen d'acquisition",
+      "lowAcquisition": "Faible acquisition (<50%)",
+      "studentsNeedingRemediation": "Élèves en difficulté",
+      "chartTitle": "Pourcentages d'acquisition",
+      "chartDesc": "Part des élèves au niveau Acquise ou Maîtrisée",
+      "empty": "Aucune évaluation enregistrée pour ce trimestre.",
+      "breakdownTitle": "Détail par compétence",
+      "rate": "Taux",
+      "remediationListTitle": "Élèves nécessitant une remédiation",
+      "remediationListDesc": "Élèves aux niveaux Non acquise ou En cours d'acquisition",
+      "noRemediationNeeded": "Aucun élève ne nécessite de remédiation pour ce trimestre."
+    },
+    "remediation": {
+      "title": "Activités de remédiation",
+      "description": "Créez des activités ciblées liées aux compétences et suivez les progrès.",
+      "newActivity": "Nouvelle remédiation",
+      "empty": "Aucune activité de remédiation créée pour cette classe.",
+      "created": "Activité de remédiation créée",
+      "progressUpdated": "Progrès enregistré",
+      "before": "Avant",
+      "after": "Après",
+      "activityTitle": "Titre de l'activité",
+      "selectStudents": "Élèves",
+      "statuses": {
+        "planned": "Planifiée",
+        "in_progress": "En cours",
+        "completed": "Terminée"
+      }
+    },
+    "student": {
+      "tab": "Compétences",
+      "printReport": "Imprimer le bilan de compétences",
+      "totalEvaluated": "Évaluées",
+      "difficultiesTitle": "Difficultés d'apprentissage identifiées",
+      "difficultiesDesc": "Compétences actuellement Non acquises ou En cours d'acquisition",
+      "progressTitle": "Évolution de l'acquisition des compétences",
+      "progressDesc": "Comparaison entre trimestres et années scolaires",
+      "empty": "Aucune évaluation de compétence enregistrée pour cet élève.",
+      "timeline": "Progression",
+      "currentLevel": "Niveau actuel"
+    }
+  },
+  "adminDashboard": {
+    "title": "Tableau de bord de l'établissement",
+    "description": "Vue en temps réel des élèves, de l'assiduité, des résultats scolaires et des opérations.",
+    "loadError": "Impossible de charger les indicateurs du tableau de bord.",
+    "common": {
+      "students": "élèves",
+      "classes": "classes"
+    },
+    "sections": {
+      "general": "Statistiques générales",
+      "attendance": "Suivi de l'assiduité",
+      "academic": "Analyses académiques",
+      "administrative": "Vue administrative"
+    },
+    "kpi": {
+      "students": "Total élèves",
+      "teachers": "Total enseignants",
+      "classes": "Total classes",
+      "activeYear": "Année active",
+      "noActiveYear": "Non configurée",
+      "attendanceRate": "Taux d'assiduité",
+      "avgPerformance": "Moyenne générale",
+      "noData": "Aucune donnée",
+      "noGrades": "Aucun trimestre noté"
+    },
+    "attendance": {
+      "trendsTitle": "Tendances des absences et retards",
+      "trendsDesc": "Absences quotidiennes, justifiées et retards",
+      "todayAbsences": "Absences aujourd'hui : {{count}}",
+      "todayLate": "Retards aujourd'hui : {{count}}",
+      "noTrends": "Aucun enregistrement d'assiduité.",
+      "highAbsenceTitle": "Classes à forte absence",
+      "highAbsenceDesc": "Triées par absences par élève",
+      "noClassAbsences": "Aucune absence enregistrée."
+    },
+    "academic": {
+      "byClassTitle": "Performance par classe (/20)",
+      "noGrades": "Aucune classe notée pour le moment.",
+      "trimesterTitle": "Comparaison des trimestres",
+      "trimesterDesc": "Moyenne et taux de réussite par trimestre",
+      "passingRate": "Réussite %",
+      "supportTitle": "Élèves nécessitant un soutien scolaire",
+      "supportDesc": "Élèves avec une moyenne < 10/20 ou des compétences non acquises",
+      "noSupportNeeded": "Aucun élève signalé pour un soutien scolaire.",
+      "weakCompetencies": "Compétences non acquises"
+    },
+    "pending": {
+      "reviewAlerts": "Alertes pédagogiques ouvertes",
+      "draftReports": "Rapports disciplinaires brouillons",
+      "unjustifiedAbsences": "Absences non justifiées",
+      "draftYears": "Années scolaires brouillons"
+    },
+    "admin": {
+      "recentEnrollments": "Inscriptions récentes",
+      "noEnrollments": "Aucune inscription.",
+      "teacherAssignments": "Affectations des enseignants",
+      "noTeachers": "Aucun enseignant dans cet établissement.",
+      "noSubjects": "Aucune matière",
+      "recentActivity": "Journal d'activité récente",
+      "noActivity": "Aucune activité récente."
+    },
+    "activity": {
+      "year_transition": "Passage d'année",
+      "student_transfer": "Transfert de classe",
+      "disciplinary_report": "Rapport disciplinaire",
+      "document_upload": "Document importé"
+    },
+    "notifications": {
+      "title": "Alertes et notifications",
+      "codes": {
+        "NO_ACTIVE_YEAR": "Aucune année scolaire active configurée",
+        "DRAFT_YEARS_PENDING": "{{count}} année(s) brouillon(s) en attente d'activation",
+        "DRAFT_REPORTS_PENDING": "{{count}} rapport(s) disciplinaire(s) en brouillon",
+        "TODAY_ABSENCES": "{{count}} absence(s) enregistrée(s) aujourd'hui",
+        "UNJUSTIFIED_ABSENCES": "{{count}} absence(s) non justifiée(s)",
+        "STUDENTS_LOW_PERFORMANCE": "{{count}} élève(s) nécessitant un soutien scolaire",
+        "OPEN_REVIEW_ALERTS": "{{count}} alerte(s) hebdomadaire(s) non résolue(s)"
+      }
     }
   }
 }
