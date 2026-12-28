@@ -28,7 +28,7 @@ interface AttendanceState {
  * Attendance Store Actions
  */
 interface AttendanceActions {
-  addRecord: (record: Omit<AttendanceRecord, 'id' | 'createdAt'>) => void
+  addRecord: (record: Omit<AttendanceRecord, 'id' | 'createdAt'> & { id?: string }) => AttendanceRecord
   removeRecord: (id: string) => void
   getStudentRecords: (studentId: string, year: string, term: number) => AttendanceRecord[]
   getStudentAbsenceCount: (studentId: string, year: string, term: number) => number
@@ -49,21 +49,21 @@ export const useAttendanceStore = create<AttendanceStore>()(
       (set, get) => ({
         records: [],
 
-        addRecord: (record) =>
+        addRecord: (record) => {
+          const created: AttendanceRecord = {
+            ...record,
+            id: record.id ?? crypto.randomUUID(),
+            createdAt: new Date().toISOString(),
+          }
           set(
             (state) => ({
-              records: [
-                ...state.records,
-                {
-                  ...record,
-                  id: crypto.randomUUID(),
-                  createdAt: new Date().toISOString(),
-                },
-              ],
+              records: [...state.records, created],
             }),
             false,
             'attendance/addRecord'
-          ),
+          )
+          return created
+        },
 
         removeRecord: (id) =>
           set(

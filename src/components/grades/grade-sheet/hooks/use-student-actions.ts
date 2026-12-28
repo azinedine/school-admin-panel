@@ -1,6 +1,7 @@
 import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+import { apiClient } from '@/lib/api-client'
 import { useAttendanceStore } from '@/store/attendance-store'
 import {
     useCreateStudent,
@@ -67,16 +68,25 @@ export function useStudentActions(
         const student = attendanceDialog.student
         const studentName = `${student.firstName} ${student.lastName}`
 
-        addRecord({
+        const created = addRecord({
             studentId: student.id,
             studentName,
-            classId: 'class-1',
+            classId: selectedClassId ?? 'class-1',
             date: attendanceDate,
             time: attendanceTime,
             year: selectedYear,
             term: selectedTerm,
             type: attendanceDialog.type
         })
+
+        // Write-through to server-side attendance so Student 360 stays in sync
+        void apiClient.post(`/v1/grade-students/${student.id}/attendance`, {
+            id: created.id,
+            term: selectedTerm,
+            date: attendanceDate,
+            time: attendanceTime || null,
+            type: attendanceDialog.type,
+        }).catch(() => { /* keep local record even if offline */ })
 
         const messageKey = attendanceDialog.type === 'absence'
             ? 'pages.grades.attendance.absenceRecorded'
@@ -88,6 +98,7 @@ export function useStudentActions(
 
     const handleDeleteRecord = useCallback((id: string) => {
         removeRecord(id)
+        void apiClient.delete(`/v1/attendance-records/${id}`).catch(() => { /* ignore if not on server */ })
         toast.success(t('pages.grades.attendance.deleted'))
         setRecordToDelete(null)
     }, [removeRecord, t, setRecordToDelete])

@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { useNavigate } from "@tanstack/react-router"
 import {
     Sheet,
     SheetContent,
@@ -12,7 +13,7 @@ import {
     DialogTrigger,
 } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
-import { FileWarning } from "lucide-react"
+import { FileWarning, UserCircle } from "lucide-react"
 import { useCurrentUser } from "@/store/auth-store"
 import { StudentReportForm } from "@/components/features/reports/student-report/StudentReportForm"
 import type { CalculatedStudentGrade } from "../types"
@@ -40,6 +41,7 @@ export function StudentInfoSidebar({
 }: StudentInfoSidebarProps) {
     const [isReportDialogOpen, setIsReportDialogOpen] = useState(false)
     const user = useCurrentUser()
+    const navigate = useNavigate()
 
     // Determine institution name (fallback logic)
     // The user object might need 'institution' relation loaded, or we fetch it.
@@ -66,6 +68,18 @@ export function StudentInfoSidebar({
                                 <h3 className="text-sm font-semibold text-foreground">
                                     Actions
                                 </h3>
+                                <Button
+                                    variant="outline"
+                                    className="w-full justify-start"
+                                    onClick={() => {
+                                        onOpenChange(false)
+                                        const basePath = user?.role === 'admin' || user?.role === 'manager' ? '/admin/students' : '/teacher/students'
+                                        navigate({ to: `${basePath}/$studentId` as never, params: { studentId: student.id } as never })
+                                    }}
+                                >
+                                    <UserCircle className="ltr:mr-2 rtl:ml-2 h-4 w-4" />
+                                    {t('studentProfile.openFullProfile') || 'Open 360° Profile'}
+                                </Button>
                                 <Dialog open={isReportDialogOpen} onOpenChange={setIsReportDialogOpen}>
                                     <DialogTrigger asChild>
                                         <Button variant="destructive" className="w-full justify-start">

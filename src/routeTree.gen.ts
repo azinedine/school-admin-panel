@@ -78,10 +78,13 @@ import { Route as AuthenticatedTeacherMessagesRouteImport } from './routes/_auth
 import { Route as AuthenticatedTeacherProfileRouteImport } from './routes/_authenticated/teacher/profile'
 import { Route as AuthenticatedTeacherReportsRouteImport } from './routes/_authenticated/teacher/reports'
 import { Route as AuthenticatedTeacherSettingsRouteImport } from './routes/_authenticated/teacher/settings'
-import { Route as AuthenticatedTeacherStudentsRouteImport } from './routes/_authenticated/teacher/students'
 import { Route as AuthenticatedTeacherTeachersRouteImport } from './routes/_authenticated/teacher/teachers'
 import { Route as AuthenticatedUsersIndexRouteImport } from './routes/_authenticated/users/index'
+import { Route as AuthenticatedAdminStudentsIndexRouteImport } from './routes/_authenticated/admin/students/index'
+import { Route as AuthenticatedAdminStudentsStudentIdRouteImport } from './routes/_authenticated/admin/students/$studentId'
 import { Route as AuthenticatedTeacherLessonsIndexRouteImport } from './routes/_authenticated/teacher/lessons/index'
+import { Route as AuthenticatedTeacherStudentsIndexRouteImport } from './routes/_authenticated/teacher/students/index'
+import { Route as AuthenticatedTeacherStudentsStudentIdRouteImport } from './routes/_authenticated/teacher/students/$studentId'
 import { Route as AuthenticatedTeacherLessonsLessonIdMemoRouteImport } from './routes/_authenticated/teacher/lessons/$lessonId/memo'
 
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
@@ -489,12 +492,6 @@ const AuthenticatedTeacherSettingsRoute =
     path: '/settings',
     getParentRoute: () => AuthenticatedTeacherRouteRoute,
   } as any)
-const AuthenticatedTeacherStudentsRoute =
-  AuthenticatedTeacherStudentsRouteImport.update({
-    id: '/students',
-    path: '/students',
-    getParentRoute: () => AuthenticatedTeacherRouteRoute,
-  } as any)
 const AuthenticatedTeacherTeachersRoute =
   AuthenticatedTeacherTeachersRouteImport.update({
     id: '/teachers',
@@ -506,10 +503,34 @@ const AuthenticatedUsersIndexRoute = AuthenticatedUsersIndexRouteImport.update({
   path: '/users/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAdminStudentsIndexRoute =
+  AuthenticatedAdminStudentsIndexRouteImport.update({
+    id: '/students/',
+    path: '/students/',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminStudentsStudentIdRoute =
+  AuthenticatedAdminStudentsStudentIdRouteImport.update({
+    id: '/students/$studentId',
+    path: '/students/$studentId',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
 const AuthenticatedTeacherLessonsIndexRoute =
   AuthenticatedTeacherLessonsIndexRouteImport.update({
     id: '/lessons/',
     path: '/lessons/',
+    getParentRoute: () => AuthenticatedTeacherRouteRoute,
+  } as any)
+const AuthenticatedTeacherStudentsIndexRoute =
+  AuthenticatedTeacherStudentsIndexRouteImport.update({
+    id: '/students/',
+    path: '/students/',
+    getParentRoute: () => AuthenticatedTeacherRouteRoute,
+  } as any)
+const AuthenticatedTeacherStudentsStudentIdRoute =
+  AuthenticatedTeacherStudentsStudentIdRouteImport.update({
+    id: '/students/$studentId',
+    path: '/students/$studentId',
     getParentRoute: () => AuthenticatedTeacherRouteRoute,
   } as any)
 const AuthenticatedTeacherLessonsLessonIdMemoRoute =
@@ -587,11 +608,14 @@ export interface FileRoutesByFullPath {
   '/teacher/profile': typeof AuthenticatedTeacherProfileRoute
   '/teacher/reports': typeof AuthenticatedTeacherReportsRoute
   '/teacher/settings': typeof AuthenticatedTeacherSettingsRoute
-  '/teacher/students': typeof AuthenticatedTeacherStudentsRoute
   '/teacher/teachers': typeof AuthenticatedTeacherTeachersRoute
   '/students/': typeof AuthenticatedStudentsIndexRoute
   '/users/': typeof AuthenticatedUsersIndexRoute
+  '/admin/students/$studentId': typeof AuthenticatedAdminStudentsStudentIdRoute
+  '/teacher/students/$studentId': typeof AuthenticatedTeacherStudentsStudentIdRoute
+  '/admin/students/': typeof AuthenticatedAdminStudentsIndexRoute
   '/teacher/lessons/': typeof AuthenticatedTeacherLessonsIndexRoute
+  '/teacher/students/': typeof AuthenticatedTeacherStudentsIndexRoute
   '/teacher/lessons/$lessonId/memo': typeof AuthenticatedTeacherLessonsLessonIdMemoRoute
 }
 export interface FileRoutesByTo {
@@ -662,11 +686,14 @@ export interface FileRoutesByTo {
   '/teacher/profile': typeof AuthenticatedTeacherProfileRoute
   '/teacher/reports': typeof AuthenticatedTeacherReportsRoute
   '/teacher/settings': typeof AuthenticatedTeacherSettingsRoute
-  '/teacher/students': typeof AuthenticatedTeacherStudentsRoute
   '/teacher/teachers': typeof AuthenticatedTeacherTeachersRoute
   '/students': typeof AuthenticatedStudentsIndexRoute
   '/users': typeof AuthenticatedUsersIndexRoute
+  '/admin/students/$studentId': typeof AuthenticatedAdminStudentsStudentIdRoute
+  '/teacher/students/$studentId': typeof AuthenticatedTeacherStudentsStudentIdRoute
+  '/admin/students': typeof AuthenticatedAdminStudentsIndexRoute
   '/teacher/lessons': typeof AuthenticatedTeacherLessonsIndexRoute
+  '/teacher/students': typeof AuthenticatedTeacherStudentsIndexRoute
   '/teacher/lessons/$lessonId/memo': typeof AuthenticatedTeacherLessonsLessonIdMemoRoute
 }
 export interface FileRoutesById {
@@ -739,11 +766,14 @@ export interface FileRoutesById {
   '/_authenticated/teacher/profile': typeof AuthenticatedTeacherProfileRoute
   '/_authenticated/teacher/reports': typeof AuthenticatedTeacherReportsRoute
   '/_authenticated/teacher/settings': typeof AuthenticatedTeacherSettingsRoute
-  '/_authenticated/teacher/students': typeof AuthenticatedTeacherStudentsRoute
   '/_authenticated/teacher/teachers': typeof AuthenticatedTeacherTeachersRoute
   '/_authenticated/students/': typeof AuthenticatedStudentsIndexRoute
   '/_authenticated/users/': typeof AuthenticatedUsersIndexRoute
+  '/_authenticated/admin/students/$studentId': typeof AuthenticatedAdminStudentsStudentIdRoute
+  '/_authenticated/teacher/students/$studentId': typeof AuthenticatedTeacherStudentsStudentIdRoute
+  '/_authenticated/admin/students/': typeof AuthenticatedAdminStudentsIndexRoute
   '/_authenticated/teacher/lessons/': typeof AuthenticatedTeacherLessonsIndexRoute
+  '/_authenticated/teacher/students/': typeof AuthenticatedTeacherStudentsIndexRoute
   '/_authenticated/teacher/lessons/$lessonId/memo': typeof AuthenticatedTeacherLessonsLessonIdMemoRoute
 }
 export interface FileRouteTypes {
@@ -816,11 +846,14 @@ export interface FileRouteTypes {
     | '/teacher/profile'
     | '/teacher/reports'
     | '/teacher/settings'
-    | '/teacher/students'
     | '/teacher/teachers'
     | '/students/'
     | '/users/'
+    | '/admin/students/$studentId'
+    | '/teacher/students/$studentId'
+    | '/admin/students/'
     | '/teacher/lessons/'
+    | '/teacher/students/'
     | '/teacher/lessons/$lessonId/memo'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -891,11 +924,14 @@ export interface FileRouteTypes {
     | '/teacher/profile'
     | '/teacher/reports'
     | '/teacher/settings'
-    | '/teacher/students'
     | '/teacher/teachers'
     | '/students'
     | '/users'
+    | '/admin/students/$studentId'
+    | '/teacher/students/$studentId'
+    | '/admin/students'
     | '/teacher/lessons'
+    | '/teacher/students'
     | '/teacher/lessons/$lessonId/memo'
   id:
     | '__root__'
@@ -967,11 +1003,14 @@ export interface FileRouteTypes {
     | '/_authenticated/teacher/profile'
     | '/_authenticated/teacher/reports'
     | '/_authenticated/teacher/settings'
-    | '/_authenticated/teacher/students'
     | '/_authenticated/teacher/teachers'
     | '/_authenticated/students/'
     | '/_authenticated/users/'
+    | '/_authenticated/admin/students/$studentId'
+    | '/_authenticated/teacher/students/$studentId'
+    | '/_authenticated/admin/students/'
     | '/_authenticated/teacher/lessons/'
+    | '/_authenticated/teacher/students/'
     | '/_authenticated/teacher/lessons/$lessonId/memo'
   fileRoutesById: FileRoutesById
 }
@@ -1468,13 +1507,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTeacherSettingsRouteImport
       parentRoute: typeof AuthenticatedTeacherRouteRoute
     }
-    '/_authenticated/teacher/students': {
-      id: '/_authenticated/teacher/students'
-      path: '/students'
-      fullPath: '/teacher/students'
-      preLoaderRoute: typeof AuthenticatedTeacherStudentsRouteImport
-      parentRoute: typeof AuthenticatedTeacherRouteRoute
-    }
     '/_authenticated/teacher/teachers': {
       id: '/_authenticated/teacher/teachers'
       path: '/teachers'
@@ -1489,11 +1521,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedUsersIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/students/': {
+      id: '/_authenticated/admin/students/'
+      path: '/students'
+      fullPath: '/admin/students/'
+      preLoaderRoute: typeof AuthenticatedAdminStudentsIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/students/$studentId': {
+      id: '/_authenticated/admin/students/$studentId'
+      path: '/students/$studentId'
+      fullPath: '/admin/students/$studentId'
+      preLoaderRoute: typeof AuthenticatedAdminStudentsStudentIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
     '/_authenticated/teacher/lessons/': {
       id: '/_authenticated/teacher/lessons/'
       path: '/lessons'
       fullPath: '/teacher/lessons/'
       preLoaderRoute: typeof AuthenticatedTeacherLessonsIndexRouteImport
+      parentRoute: typeof AuthenticatedTeacherRouteRoute
+    }
+    '/_authenticated/teacher/students/': {
+      id: '/_authenticated/teacher/students/'
+      path: '/students'
+      fullPath: '/teacher/students/'
+      preLoaderRoute: typeof AuthenticatedTeacherStudentsIndexRouteImport
+      parentRoute: typeof AuthenticatedTeacherRouteRoute
+    }
+    '/_authenticated/teacher/students/$studentId': {
+      id: '/_authenticated/teacher/students/$studentId'
+      path: '/students/$studentId'
+      fullPath: '/teacher/students/$studentId'
+      preLoaderRoute: typeof AuthenticatedTeacherStudentsStudentIdRouteImport
       parentRoute: typeof AuthenticatedTeacherRouteRoute
     }
     '/_authenticated/teacher/lessons/$lessonId/memo': {
@@ -1520,6 +1580,8 @@ interface AuthenticatedAdminRouteRouteChildren {
   AuthenticatedAdminSettingsRoute: typeof AuthenticatedAdminSettingsRoute
   AuthenticatedAdminTimetablesRoute: typeof AuthenticatedAdminTimetablesRoute
   AuthenticatedAdminUsersRoute: typeof AuthenticatedAdminUsersRoute
+  AuthenticatedAdminStudentsStudentIdRoute: typeof AuthenticatedAdminStudentsStudentIdRoute
+  AuthenticatedAdminStudentsIndexRoute: typeof AuthenticatedAdminStudentsIndexRoute
 }
 
 const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
@@ -1537,6 +1599,9 @@ const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren
     AuthenticatedAdminSettingsRoute: AuthenticatedAdminSettingsRoute,
     AuthenticatedAdminTimetablesRoute: AuthenticatedAdminTimetablesRoute,
     AuthenticatedAdminUsersRoute: AuthenticatedAdminUsersRoute,
+    AuthenticatedAdminStudentsStudentIdRoute:
+      AuthenticatedAdminStudentsStudentIdRoute,
+    AuthenticatedAdminStudentsIndexRoute: AuthenticatedAdminStudentsIndexRoute,
   }
 
 const AuthenticatedAdminRouteRouteWithChildren =
@@ -1662,9 +1727,10 @@ interface AuthenticatedTeacherRouteRouteChildren {
   AuthenticatedTeacherProfileRoute: typeof AuthenticatedTeacherProfileRoute
   AuthenticatedTeacherReportsRoute: typeof AuthenticatedTeacherReportsRoute
   AuthenticatedTeacherSettingsRoute: typeof AuthenticatedTeacherSettingsRoute
-  AuthenticatedTeacherStudentsRoute: typeof AuthenticatedTeacherStudentsRoute
   AuthenticatedTeacherTeachersRoute: typeof AuthenticatedTeacherTeachersRoute
+  AuthenticatedTeacherStudentsStudentIdRoute: typeof AuthenticatedTeacherStudentsStudentIdRoute
   AuthenticatedTeacherLessonsIndexRoute: typeof AuthenticatedTeacherLessonsIndexRoute
+  AuthenticatedTeacherStudentsIndexRoute: typeof AuthenticatedTeacherStudentsIndexRoute
   AuthenticatedTeacherLessonsLessonIdMemoRoute: typeof AuthenticatedTeacherLessonsLessonIdMemoRoute
 }
 
@@ -1682,10 +1748,13 @@ const AuthenticatedTeacherRouteRouteChildren: AuthenticatedTeacherRouteRouteChil
     AuthenticatedTeacherProfileRoute: AuthenticatedTeacherProfileRoute,
     AuthenticatedTeacherReportsRoute: AuthenticatedTeacherReportsRoute,
     AuthenticatedTeacherSettingsRoute: AuthenticatedTeacherSettingsRoute,
-    AuthenticatedTeacherStudentsRoute: AuthenticatedTeacherStudentsRoute,
     AuthenticatedTeacherTeachersRoute: AuthenticatedTeacherTeachersRoute,
+    AuthenticatedTeacherStudentsStudentIdRoute:
+      AuthenticatedTeacherStudentsStudentIdRoute,
     AuthenticatedTeacherLessonsIndexRoute:
       AuthenticatedTeacherLessonsIndexRoute,
+    AuthenticatedTeacherStudentsIndexRoute:
+      AuthenticatedTeacherStudentsIndexRoute,
     AuthenticatedTeacherLessonsLessonIdMemoRoute:
       AuthenticatedTeacherLessonsLessonIdMemoRoute,
   }

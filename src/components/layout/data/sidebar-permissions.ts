@@ -238,6 +238,11 @@ export const ADMIN_SIDEBAR: NavGroup[] = [
         icon: BookOpen,
       },
       {
+        title: 'nav.students',
+        url: '/admin/students',
+        icon: Users,
+      },
+      {
         title: 'nav.timetables',
         url: '/admin/timetables',
         icon: Calendar,
