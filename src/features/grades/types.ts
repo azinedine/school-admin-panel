@@ -10,6 +10,7 @@ export interface GradeClass {
     name: string
     subject: string | null
     grade_level: string | null
+    coefficient?: number
     academic_year: string
     academic_year_id: number | null
     created_at: string
@@ -32,6 +33,14 @@ export interface GradeStudent {
     notebook: number
     assignment: number
     exam: number
+    // Server-computed fields
+    absences?: number
+    tardiness?: number
+    continuous_assessment?: number
+    final_average?: number
+    has_results?: boolean
+    remark?: string
+    audits_count?: number
     // Pedagogical tracking fields for current term
     oral_interrogation: boolean
     notebook_checked: boolean
@@ -53,10 +62,66 @@ export interface StudentGrade {
 }
 
 // Request types
+export interface GradingRule {
+    id?: number
+    institution_id?: number
+    continuous_weight: number
+    assignment_weight: number
+    exam_weight: number
+    passing_threshold: number
+    allow_class_ranking: boolean
+}
+
+export interface GradeAuditItem {
+    id: number
+    term: number
+    field: string
+    previous_value: number | null
+    new_value: number
+    changed_by: string | null
+    changed_at: string
+    reason: string | null
+}
+
+export interface ClassGradeReport {
+    class: {
+        id: string
+        name: string
+        subject: string | null
+        grade_level: string | null
+        coefficient: number
+        academic_year: string
+    }
+    rules: GradingRule
+    summary: {
+        total_students: number
+        class_annual_average: number | null
+        passing_rate: number | null
+    }
+    trimester_comparisons: {
+        term: 1 | 2 | 3
+        graded_count: number
+        average: number | null
+        passing_rate: number | null
+    }[]
+    students: {
+        student_id: string
+        student_number: string | null
+        student_name: string
+        term_1: number | null
+        term_2: number | null
+        term_3: number | null
+        annual_average: number | null
+        remark: string | null
+        rank: number | null
+    }[]
+}
+
 export interface CreateGradeClassRequest {
     name: string
     subject?: string
     grade_level?: string
+    coefficient?: number
     academic_year?: string
     academic_year_id?: number
 }

@@ -4,6 +4,7 @@ import { ModeToggle } from "@/components/ui/mode-toggle"
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import { AcademicYearSelector } from "@/components/academic-year/AcademicYearSelector"
 import { AcademicYearBanner } from "@/components/academic-year/AcademicYearBanner"
+import { NotificationBell } from "@/components/notifications/NotificationBell"
 
 interface ContentPageProps {
   /**
@@ -56,9 +57,10 @@ export function ContentPage({
           )}
         </div>
 
-        {/* Right side: global academic year selector + optional header actions */}
+        {/* Right side: global academic year selector + notification bell + optional header actions */}
         <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
           <AcademicYearSelector />
+          <NotificationBell />
           {headerActions}
         </div>
       </CardHeader>

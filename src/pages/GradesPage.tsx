@@ -1,8 +1,9 @@
 import { useRef, useState, useCallback, useEffect } from "react"
-import { Upload, Plus, Trash2, MoreVertical, ChevronDown, Repeat, BookOpen, Loader2, Download } from "lucide-react"
+import { Upload, Plus, Trash2, MoreVertical, ChevronDown, Repeat, BookOpen, Loader2, Download, BarChart3 } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { useLocation } from "@tanstack/react-router"
 import { GradeSheetTable } from "@/components/grades/table/GradeSheetTable"
+import { ClassGradeReportDialog } from "@/components/grades/dialogs/ClassGradeReportDialog"
 import { ContentPage } from "@/components/layout/content-page"
 import { useDirection } from "@/hooks/use-direction"
 import { useAcademicYear } from "@/hooks/use-academic-year"
@@ -77,6 +78,7 @@ export default function GradesPage() {
   const [currentTerm] = useState<Term>(getCurrentTerm())
   const [selectedTerm, setSelectedTerm] = useState<Term>(getCurrentTerm())
   const [selectedClassId, setSelectedClassId] = useState<string | null>(null)
+  const [reportOpen, setReportOpen] = useState(false)
 
   // Determine if read-only
   const isReadOnly = selectedTerm < currentTerm || academicYear.isReadOnly
@@ -484,6 +486,13 @@ export default function GradesPage() {
             <TabsTrigger value="3" className="text-xs px-3">{t('pages.grades.term3')}</TabsTrigger>
           </TabsList>
         </Tabs>
+
+        {selectedClassId && (
+          <Button variant="outline" size="sm" className="gap-1.5 h-9" onClick={() => setReportOpen(true)}>
+            <BarChart3 className="h-4 w-4" />
+            <span className="hidden sm:inline">{t('pages.grades.report.button', 'Class Report')}</span>
+          </Button>
+        )}
       </div>
 
       {/* Hidden file input */}
@@ -616,6 +625,14 @@ export default function GradesPage() {
         years={academicYear.years}
         defaultFromId={academicYear.selected?.id}
       />
+
+      {selectedClassId && (
+        <ClassGradeReportDialog
+          open={reportOpen}
+          onOpenChange={setReportOpen}
+          classId={selectedClassId}
+        />
+      )}
 
       {/* Add Class Dialog */}
       <Dialog open={addClassDialog} onOpenChange={setAddClassDialog}>

@@ -584,6 +584,17 @@
         "warning": "Cette action est irréversible !",
         "action": "Supprimer tout",
         "success": "Toutes les classes supprimées"
+      },
+      "report": {
+        "button": "Bilan de classe",
+        "title": "Rapport de performance de la classe",
+        "annualAvg": "Moyenne annuelle classe",
+        "rank": "Rang",
+        "annual": "Annuelle"
+      },
+      "audit": {
+        "title": "Historique des modifications de notes",
+        "empty": "Aucune modification enregistrée pour ce trimestre."
       }
     },
     "addLesson": {
@@ -1634,6 +1645,42 @@
       "approved": "Brouillon approuvé",
       "savedToLessons": "Enregistré dans les fiches de leçons",
       "discarded": "Brouillon supprimé"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Tout marquer lu",
+    "preferences": "Préférences",
+    "prefsTitle": "Préférences de notification",
+    "prefsDesc": "Choisissez les catégories de notifications que vous souhaitez recevoir.",
+    "prefsSaved": "Préférences enregistrées",
+    "empty": "Aucune notification.",
+    "cats": {
+      "all": "Tout",
+      "attendance": "Assiduité",
+      "academic": "Académique",
+      "administrative": "Admin",
+      "tasks": "Tâches"
+    },
+    "prefs": {
+      "inApp": "Notifications dans l'application"
+    },
+    "types": {
+      "student_absence": "Absence enregistrée",
+      "repeated_lateness": "Retards répétés",
+      "academic_alert": "Alerte de performance scolaire",
+      "new_grades": "Nouvelles notes publiées",
+      "announcement": "Annonce de l'établissement",
+      "pending_teacher_task": "Tâche en attente",
+      "institutional_event": "Événement institutionnel"
+    },
+    "bodies": {
+      "parent_attendance": "Un événement d'assiduité a été enregistré en classe {{class}}.",
+      "admin_repeated_lateness": "Retards répétés ({{count}}) signalés en classe {{class}}.",
+      "parent_new_grades": "De nouvelles notes ont été mises à jour en classe {{class}}.",
+      "parent_academic_alert": "Les résultats scolaires nécessitent une attention en classe {{class}}.",
+      "announcement": "{{title}}",
+      "year_activated": "L'année scolaire {{year}} est désormais active."
     }
   }
 }

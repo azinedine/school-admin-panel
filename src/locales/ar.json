@@ -593,6 +593,17 @@
         "warning": "لا يمكن التراجع عن هذا الإجراء!",
         "action": "حذف الكل",
         "success": "تم حذف جميع الأقسام"
+      },
+      "report": {
+        "button": "تقرير القسم",
+        "title": "تقرير أداء القسم",
+        "annualAvg": "المعدل السنوي للقسم",
+        "rank": "الرتبة",
+        "annual": "السنوي"
+      },
+      "audit": {
+        "title": "سجل تعديلات النقاط",
+        "empty": "لا توجد تعديلات مسجلة لهذا الفصل."
       }
     },
     "addLesson": {
@@ -1643,6 +1654,42 @@
       "approved": "تمت مصادقة الأستاذ",
       "savedToLessons": "تم الحفظ في مذكرات الدروس",
       "discarded": "تم حذف المسودة"
+    }
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "markAllRead": "تحديد الكل كمقروء",
+    "preferences": "التفضيلات",
+    "prefsTitle": "تفضيلات الإشعارات",
+    "prefsDesc": "اختر فئات الإشعارات التي ترغب في استلامها.",
+    "prefsSaved": "تم حفظ التفضيلات",
+    "empty": "لا توجد إشعارات بعد.",
+    "cats": {
+      "all": "الكل",
+      "attendance": "المواظبة",
+      "academic": "الدراسة",
+      "administrative": "الإدارة",
+      "tasks": "المهام"
+    },
+    "prefs": {
+      "inApp": "الإشعارات داخل التطبيق"
+    },
+    "types": {
+      "student_absence": "تسجيل غياب",
+      "repeated_lateness": "تأخر متكرر",
+      "academic_alert": "تنبيه الأداء الدراسي",
+      "new_grades": "نشر نقاط جديدة",
+      "announcement": "إعلان المؤسسة",
+      "pending_teacher_task": "مهمة معلقة",
+      "institutional_event": "حدث مؤسسي"
+    },
+    "bodies": {
+      "parent_attendance": "تم تسجيل حالة مواظبة في القسم {{class}}.",
+      "admin_repeated_lateness": "تم تسجيل تأخر متكرر ({{count}}) في القسم {{class}}.",
+      "parent_new_grades": "تم تحديث النقاط الفصلية في القسم {{class}}.",
+      "parent_academic_alert": "الأداء الدراسي يتطلب متابعة في القسم {{class}}.",
+      "announcement": "{{title}}",
+      "year_activated": "تم تفعيل السنة الدراسية {{year}}."
     }
   }
 }

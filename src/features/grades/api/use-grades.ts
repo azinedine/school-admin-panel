@@ -19,6 +19,9 @@ import type {
     ReorderStudentsRequest,
     MoveStudentRequest,
     UpdatePedagogicalTrackingRequest,
+    GradingRule,
+    ClassGradeReport,
+    GradeAuditItem,
 } from '../types'
 
 // Query Keys
@@ -27,6 +30,9 @@ export const gradeKeys = {
     classes: (year?: string, yearId?: number) => [...gradeKeys.all, 'classes', year, yearId] as const,
     class: (id: string) => [...gradeKeys.all, 'class', id] as const,
     students: (classId: string, term: number) => [...gradeKeys.all, 'students', classId, term] as const,
+    rules: () => [...gradeKeys.all, 'rules'] as const,
+    report: (classId: string) => [...gradeKeys.all, 'report', classId] as const,
+    audits: (studentId: string, term?: number) => [...gradeKeys.all, 'audits', studentId, term] as const,
 }
 
 // ============ Grade Classes ============
@@ -306,6 +312,41 @@ export function useUpdatePedagogicalTracking() {
         },
         onSettled: () => {
             queryClient.invalidateQueries({ queryKey: gradeKeys.all })
+        },
+    })
+}
+
+export function useGradingRules() {
+    return useQuery({
+        queryKey: gradeKeys.rules(),
+        queryFn: async () => {
+            const { data } = await apiClient.get<{ data: GradingRule }>('/v1/grading-rules')
+            return data.data
+        },
+    })
+}
+
+export function useClassGradeReport(classId: string, enabled = true) {
+    return useQuery({
+        queryKey: gradeKeys.report(classId),
+        enabled: !!classId && enabled,
+        queryFn: async () => {
+            const { data } = await apiClient.get<{ data: ClassGradeReport }>(`/v1/grade-classes/${classId}/report`)
+            return data.data
+        },
+    })
+}
+
+export function useStudentGradeAudits(studentId?: string, term?: number) {
+    return useQuery({
+        queryKey: gradeKeys.audits(studentId ?? '', term),
+        enabled: !!studentId,
+        queryFn: async () => {
+            const { data } = await apiClient.get<{ data: GradeAuditItem[] }>(
+                `/v1/grade-students/${studentId}/grade-audits`,
+                { params: term ? { term } : {} }
+            )
+            return data.data
         },
     })
 }

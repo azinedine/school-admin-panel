@@ -28,11 +28,11 @@ export function useGradeCalculations(
             lastName: s.last_name,
             firstName: s.first_name,
             dateOfBirth: s.date_of_birth || '',
-            behavior: Number(s.behavior) || 5, // Default to 5 if missing
-            applications: Number(s.applications) || 5,
-            notebook: Number(s.notebook) || 5,
-            assignment: Number(s.assignment) || 0,
-            exam: Number(s.exam) || 0,
+            behavior: s.behavior !== undefined && s.behavior !== null ? Number(s.behavior) : 5,
+            applications: s.applications !== undefined && s.applications !== null ? Number(s.applications) : 5,
+            notebook: s.notebook !== undefined && s.notebook !== null ? Number(s.notebook) : 5,
+            assignment: s.assignment !== undefined && s.assignment !== null ? Number(s.assignment) : 0,
+            exam: s.exam !== undefined && s.exam !== null ? Number(s.exam) : 0,
             specialCase: s.special_case || undefined,
             // Pedagogical tracking fields
             oralInterrogation: Boolean(s.oral_interrogation),
@@ -45,13 +45,27 @@ export function useGradeCalculations(
     }, [studentsRaw, classId])
 
     const calculatedStudents: CalculatedStudentGrade[] = useMemo(() => {
+        const rawById = new Map(studentsRaw.map(r => [r.id, r]))
+
         return students.map(student => {
-            // Use attendanceRecords directly if provided, otherwise use the functions
+            const raw = rawById.get(student.id)
+
+            // Prefer server-computed values from the centralized backend GradeCalculator
+            if (raw && raw.continuous_assessment !== undefined && raw.final_average !== undefined) {
+                return {
+                    ...student,
+                    absences: raw.absences ?? 0,
+                    lateness: raw.tardiness ?? 0,
+                    activityAverage: raw.continuous_assessment,
+                    finalAverage: raw.final_average,
+                    remarks: raw.remark ?? getRemarksKey(raw.final_average),
+                }
+            }
+
             let absences = 0
             let lateness = 0
 
             if (attendanceRecords) {
-                // Count directly from records
                 const yearStr = year || ''
                 const termNum = Number(term)
                 
@@ -69,12 +83,10 @@ export function useGradeCalculations(
                          r.type === 'tardiness'
                 ).length
             } else {
-                // Fallback to functions
                 absences = getStudentAbsenceCount?.(student.id, year || '', Number(term)) || 0
                 lateness = getStudentTardinessCount?.(student.id, year || '', Number(term)) || 0
             }
 
-            // Calculate Activity Average
             const activityAverage = calculateContinuousAssessment(
                 student.behavior,
                 student.applications,
@@ -83,7 +95,6 @@ export function useGradeCalculations(
                 absences
             )
 
-            // Calculate Final Average using standard formula
             const finalAverage = calculateFinalAverage(
                 activityAverage,
                 student.assignment,
@@ -99,7 +110,7 @@ export function useGradeCalculations(
                 remarks: getRemarksKey(finalAverage),
             }
         })
-    }, [students, getStudentAbsenceCount, getStudentTardinessCount, year, term, attendanceRecords])
+    }, [students, studentsRaw, getStudentAbsenceCount, getStudentTardinessCount, year, term, attendanceRecords])
 
     return { students, calculatedStudents }
 }

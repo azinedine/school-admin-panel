@@ -587,6 +587,17 @@
         "academicContext": "Academic Context",
         "year": "Academic Year",
         "term": "Term"
+      },
+      "report": {
+        "button": "Class Report",
+        "title": "Class Performance Report",
+        "annualAvg": "Class Annual Avg.",
+        "rank": "Rank",
+        "annual": "Annual"
+      },
+      "audit": {
+        "title": "Grade Modification History",
+        "empty": "No modifications recorded for this term."
       }
     },
     "addLesson": {
@@ -1642,6 +1653,42 @@
       "approved": "Draft approved by teacher",
       "savedToLessons": "Saved to Lesson Preparations",
       "discarded": "Draft discarded"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Mark all read",
+    "preferences": "Preferences",
+    "prefsTitle": "Notification Preferences",
+    "prefsDesc": "Choose which notification categories you want to receive.",
+    "prefsSaved": "Preferences saved",
+    "empty": "No notifications yet.",
+    "cats": {
+      "all": "All",
+      "attendance": "Attendance",
+      "academic": "Academic",
+      "administrative": "Admin",
+      "tasks": "Tasks"
+    },
+    "prefs": {
+      "inApp": "In-app notifications"
+    },
+    "types": {
+      "student_absence": "Absence Recorded",
+      "repeated_lateness": "Repeated Lateness",
+      "academic_alert": "Academic Performance Alert",
+      "new_grades": "New Grades Published",
+      "announcement": "Institution Announcement",
+      "pending_teacher_task": "Pending Task",
+      "institutional_event": "Institutional Event"
+    },
+    "bodies": {
+      "parent_attendance": "An attendance record was logged in class {{class}}.",
+      "admin_repeated_lateness": "Repeated lateness ({{count}}) recorded in class {{class}}.",
+      "parent_new_grades": "New term grades were updated in class {{class}}.",
+      "parent_academic_alert": "Academic performance requires attention in class {{class}}.",
+      "announcement": "{{title}}",
+      "year_activated": "Academic year {{year}} is now active."
     }
   }
 }

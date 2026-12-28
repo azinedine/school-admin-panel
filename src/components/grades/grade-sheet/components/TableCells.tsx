@@ -55,6 +55,8 @@ interface EditableCellProps {
     handleCellEdit: (id: string, field: keyof StudentGrade, value: string, keepOpen?: boolean) => void
     t: (key: string, opts?: Record<string, unknown>) => string
     isDisabled?: boolean
+    isModified?: boolean
+    onNavigate?: (direction: 'up' | 'down' | 'next' | 'prev') => void
 }
 
 export function EditableCell({
@@ -66,6 +68,8 @@ export function EditableCell({
     handleCellEdit,
     t,
     isDisabled = false,
+    isModified = false,
+    onNavigate,
 }: EditableCellProps) {
     const isEditing = editingCell?.id === student.id && editingCell?.field === field
     const config = FIELD_CONFIG[field] || { min: 0, max: 20, step: 0.5, labelKey: field }
@@ -101,7 +105,7 @@ export function EditableCell({
             <Tooltip>
                 <TooltipTrigger asChild>
                     <TableCell
-                        className={`text-center ${!isDisabled ? 'cursor-pointer hover:bg-muted/50' : ''}`}
+                        className={`text-center ${!isDisabled ? 'cursor-pointer hover:bg-muted/50' : ''} ${isModified ? 'bg-amber-50 dark:bg-amber-950/30 font-semibold' : ''}`}
                         onClick={() => !isDisabled && setEditingCell({ id: student.id, field })}
                     >
                         {isEditing ? (
@@ -121,15 +125,27 @@ export function EditableCell({
                                     }
                                 }}
                                 onKeyDown={(e) => {
-                                    if (e.key === 'Enter') {
+                                    const commit = () => {
                                         const newValue = (e.target as HTMLInputElement).value.trim()
                                         if (newValue === '') {
                                             setEditingCell(null)
                                         } else {
-                                            handleValidatedEdit(newValue)
+                                            handleValidatedEdit(newValue, Boolean(onNavigate))
                                         }
                                     }
-                                    if (e.key === 'Escape') {
+                                    if (e.key === 'Enter' || e.key === 'ArrowDown') {
+                                        e.preventDefault()
+                                        commit()
+                                        onNavigate?.('down')
+                                    } else if (e.key === 'ArrowUp') {
+                                        e.preventDefault()
+                                        commit()
+                                        onNavigate?.('up')
+                                    } else if (e.key === 'Tab') {
+                                        e.preventDefault()
+                                        commit()
+                                        onNavigate?.(e.shiftKey ? 'prev' : 'next')
+                                    } else if (e.key === 'Escape') {
                                         setEditingCell(null)
                                     }
                                 }}

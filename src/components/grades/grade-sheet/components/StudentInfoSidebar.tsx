@@ -13,9 +13,10 @@ import {
     DialogTrigger,
 } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
-import { FileWarning, UserCircle } from "lucide-react"
+import { FileWarning, History, UserCircle } from "lucide-react"
 import { useCurrentUser } from "@/store/auth-store"
 import { StudentReportForm } from "@/components/features/reports/student-report/StudentReportForm"
+import { GradeAuditDialog } from "@/components/grades/dialogs/GradeAuditDialog"
 import type { CalculatedStudentGrade } from "../types"
 
 interface StudentInfoSidebarProps {
@@ -40,6 +41,7 @@ export function StudentInfoSidebar({
     className = "", // Default to empty string if not passed
 }: StudentInfoSidebarProps) {
     const [isReportDialogOpen, setIsReportDialogOpen] = useState(false)
+    const [isAuditDialogOpen, setIsAuditDialogOpen] = useState(false)
     const user = useCurrentUser()
     const navigate = useNavigate()
 
@@ -80,6 +82,14 @@ export function StudentInfoSidebar({
                                     <UserCircle className="ltr:mr-2 rtl:ml-2 h-4 w-4" />
                                     {t('studentProfile.openFullProfile') || 'Open 360° Profile'}
                                 </Button>
+                                <Button
+                                    variant="outline"
+                                    className="w-full justify-start"
+                                    onClick={() => setIsAuditDialogOpen(true)}
+                                >
+                                    <History className="ltr:mr-2 rtl:ml-2 h-4 w-4" />
+                                    {t('pages.grades.audit.title') || 'Grade Modification History'}
+                                </Button>
                                 <Dialog open={isReportDialogOpen} onOpenChange={setIsReportDialogOpen}>
                                     <DialogTrigger asChild>
                                         <Button variant="destructive" className="w-full justify-start">
@@ -105,6 +115,13 @@ export function StudentInfoSidebar({
                                         />
                                     </DialogContent>
                                 </Dialog>
+                                <GradeAuditDialog
+                                    open={isAuditDialogOpen}
+                                    onOpenChange={setIsAuditDialogOpen}
+                                    studentId={student.id}
+                                    studentName={`${student.firstName} ${student.lastName}`}
+                                    term={selectedTerm}
+                                />
                             </div>
 
                             {/* Basic Information */}
