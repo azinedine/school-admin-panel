@@ -1,7 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useFormContext, type FieldError } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { SearchableSelectField } from '@/components/ui/form-fields'
+import { MultiSelectField, SearchableSelectField } from '@/components/ui/form-fields'
+import {
+  EDUCATION_LEVELS,
+  getGradesForEducationLevel,
+  type EducationLevel,
+} from '@/config/education-levels'
 import {
   useEducationLevels,
   useInstitutionsByCommune,
@@ -19,7 +24,10 @@ export function LocationSection() {
     formState: { errors },
   } = useFormContext()
 
-  const selectedEducationLevel = watch('education_level') as 'middle' | 'secondary' | undefined
+  const role = watch('role') as 'student' | 'teacher' | 'admin'
+  const selectedEducationLevel = watch('education_level') as EducationLevel | undefined
+  const selectedClass = watch('class') as string | undefined
+  const selectedLevels = (watch('levels') || []) as string[]
   const selectedWilaya = watch('wilaya')
   const selectedMunicipality = watch('municipality')
   const selectedInstitution = watch('institution_id')
@@ -85,30 +93,26 @@ export function LocationSection() {
       debouncedSearch === ''
   )
 
-  const educationLevelOptions =
-    educationLevels?.map((lvl) => ({
-      value: lvl.value,
-      label: isRTL
-        ? lvl.label_ar
-        : lang.startsWith('fr')
-          ? lvl.label_fr
-          : lvl.label_en,
-      badge: lvl.code,
-      keywords: [lvl.value, lvl.code, lvl.label_ar, lvl.label_fr, lvl.label_en],
-    })) || [
-      {
-        value: 'middle',
-        label: t('auth.register.educationLevels.middle', 'التعليم المتوسط (CEM)'),
-        badge: 'CEM',
-        keywords: ['middle', 'cem', 'التعليم المتوسط', 'متوسطة'],
-      },
-      {
-        value: 'secondary',
-        label: t('auth.register.educationLevels.secondary', 'التعليم الثانوي (Lycée)'),
-        badge: 'LYCEE',
-        keywords: ['secondary', 'lycee', 'التعليم الثانوي', 'ثانوية'],
-      },
-    ]
+  const educationLevelOptions = (educationLevels ?? EDUCATION_LEVELS).map((lvl) => ({
+    value: lvl.value,
+    label: isRTL
+      ? lvl.label_ar
+      : lang.startsWith('fr')
+        ? lvl.label_fr
+        : lvl.label_en,
+    badge: lvl.code,
+    keywords: [lvl.value, lvl.code, lvl.label_ar, lvl.label_fr, lvl.label_en],
+  }))
+
+  // Strictly filtered grades from centralized config (1AM-4AM for CEM, 1AS-3AS for Lycée)
+  const gradeOptions = useMemo(() => {
+    return getGradesForEducationLevel(selectedEducationLevel).map((g) => ({
+      value: g.code,
+      label: isRTL ? g.label_ar : lang.startsWith('fr') ? g.label_fr : g.label_en,
+      badge: g.code,
+      keywords: [g.code, g.label_ar, g.label_fr, g.label_en],
+    }))
+  }, [selectedEducationLevel, isRTL, lang])
 
   const wilayaOptions =
     wilayas?.map((w) => ({
@@ -147,9 +151,22 @@ export function LocationSection() {
       }))
     : []
 
+  const handleEducationLevelChange = (val: string) => {
+    setValue('education_level', val, { shouldValidate: true })
+    // Reset Grade, Wilaya, Commune, and Institution when Education Level changes
+    setValue('class', '', { shouldValidate: false })
+    setValue('levels', [], { shouldValidate: false })
+    setValue('wilaya', '', { shouldValidate: false })
+    setValue('municipality', '', { shouldValidate: false })
+    setValue('institution_id', '', { shouldValidate: false })
+    setInstitutionSearch('')
+    setDebouncedSearch('')
+  }
+
   return (
-    <div className="space-y-3">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="space-y-4">
+      {/* Step 1 & Step 2: Education Level -> Grade Level */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <SearchableSelectField
           label={t('auth.register.educationLevel')}
           placeholder={t('auth.register.selectEducationLevel')}
@@ -158,14 +175,7 @@ export function LocationSection() {
           loadingText={t('common.loading')}
           options={educationLevelOptions}
           value={selectedEducationLevel}
-          onChange={(val) => {
-            setValue('education_level', val, { shouldValidate: true })
-            setValue('wilaya', '', { shouldValidate: false })
-            setValue('municipality', '', { shouldValidate: false })
-            setValue('institution_id', '', { shouldValidate: false })
-            setInstitutionSearch('')
-            setDebouncedSearch('')
-          }}
+          onChange={handleEducationLevelChange}
           isLoading={loadingLevels}
           isError={errorLevels}
           errorText={t('auth.register.loadEducationLevelsError')}
@@ -175,6 +185,44 @@ export function LocationSection() {
           required
         />
 
+        {role === 'student' && (
+          <SearchableSelectField
+            label={t('auth.register.gradeLevel', t('auth.register.level'))}
+            placeholder={
+              !selectedEducationLevel
+                ? t('auth.register.selectEducationLevelFirst')
+                : t('auth.register.selectGradeLevel', t('auth.register.selectClass'))
+            }
+            searchPlaceholder={t('common.search', 'Search...')}
+            emptyText={t('auth.register.selectEducationLevelFirst')}
+            options={gradeOptions}
+            value={selectedClass}
+            onChange={(val) => setValue('class', val, { shouldValidate: true })}
+            disabled={!selectedEducationLevel}
+            error={errors.class as FieldError}
+            required
+          />
+        )}
+
+        {role === 'teacher' && (
+          <MultiSelectField
+            label={t('auth.register.levels')}
+            placeholder={
+              !selectedEducationLevel
+                ? t('auth.register.selectEducationLevelFirst')
+                : t('auth.register.selectGradeLevel', t('auth.register.levels'))
+            }
+            options={gradeOptions.map((g) => ({ value: g.value, label: g.label }))}
+            value={selectedLevels}
+            onChange={(val) => setValue('levels', val, { shouldValidate: true })}
+            disabled={!selectedEducationLevel}
+            error={errors.levels as FieldError}
+          />
+        )}
+      </div>
+
+      {/* Step 3, 4 & 5: Wilaya -> Commune -> Educational Institution */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <SearchableSelectField
           label={t('auth.register.wilaya')}
           placeholder={

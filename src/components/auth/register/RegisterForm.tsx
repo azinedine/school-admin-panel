@@ -46,14 +46,9 @@ export function RegisterForm() {
 
             {/* Student Sections */}
             {role === 'student' && (
-              <>
-                <FormSection title={t('profilePage.personalInfo')} columns={1}>
-                  <PersonalInfoSection />
-                </FormSection>
-                <FormSection title={t('profilePage.academicInfo')} columns={1}>
-                  <AcademicSection role="student" />
-                </FormSection>
-              </>
+              <FormSection title={t('profilePage.personalInfo')} columns={1}>
+                <PersonalInfoSection />
+              </FormSection>
             )}
 
             {/* Teacher Sections */}

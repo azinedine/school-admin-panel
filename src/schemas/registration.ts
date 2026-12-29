@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { isGradeValidForEducationLevel, type EducationLevel } from '@/config/education-levels'
 
 const PHONE_REGEX = /^(\+?\d{1,3}[- ]?)?\d{8,12}$/
 const todayStr = () => new Date().toISOString().slice(0, 10)
@@ -93,6 +94,25 @@ export const createRegistrationSchema = (t: (key: string) => string) => {
           code: z.ZodIssueCode.custom,
           path: ['password_confirmation'],
           message: t('auth.validation.passwordMismatch'),
+        })
+      }
+
+      if (data.role === 'student' && !isGradeValidForEducationLevel(data.education_level as EducationLevel, data.class)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['class'],
+          message: t('auth.validation.gradeLevelMismatch'),
+        })
+      }
+
+      if (
+        data.role === 'teacher' &&
+        data.levels.some((lvl) => !isGradeValidForEducationLevel(data.education_level as EducationLevel, lvl))
+      ) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['levels'],
+          message: t('auth.validation.gradeLevelMismatch'),
         })
       }
     })

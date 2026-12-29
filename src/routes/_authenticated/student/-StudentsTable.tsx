@@ -5,8 +5,8 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { DataTable } from "@/components/ui/data-table"
-import { StudentActions } from "./student-actions"
-import { StudentDialog } from "./student-dialog"
+import { StudentActions } from "./-student-actions"
+import { StudentDialog } from "./-student-dialog"
 import type { Student } from "@/hooks/use-students"
 
 // Sample data for development (will be replaced with real API data)

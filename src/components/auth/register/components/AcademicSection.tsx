@@ -1,9 +1,7 @@
 import { useFormContext, type FieldError } from "react-hook-form"
 import { useTranslation } from "react-i18next"
-import { TextField } from "@/components/ui/form-fields"
-import { SelectField } from "@/components/ui/form-fields"
-import { MultiSelectField } from "@/components/ui/form-fields"
-import { useSubjects, useLevels } from "@/hooks/use-subjects"
+import { MultiSelectField, TextField } from "@/components/ui/form-fields"
+import { useSubjects } from "@/hooks/use-subjects"
 
 interface AcademicSectionProps {
   role: 'teacher' | 'student' | 'parent' | 'admin'
@@ -15,17 +13,9 @@ export function AcademicSection({ role }: AcademicSectionProps) {
   const { setValue, watch, formState: { errors } } = useFormContext()
 
   const selectedSubjects: string[] = watch('subjects') || []
-  const selectedLevels: string[] = watch('levels') || []
-  const selectedClass = watch('class')
 
   // Dynamic data loading
   const { data: subjectsList = [], isLoading: loadingSubjects } = useSubjects()
-  const { data: levelsList = [], isLoading: loadingLevels } = useLevels()
-
-  const classOptions = levelsList.map(c => ({
-    value: c.id.toString(),
-    label: c.name
-  }))
 
   // Subject Selection Logic
   const getSubjectOptions = () => {
@@ -79,53 +69,26 @@ export function AcademicSection({ role }: AcademicSectionProps) {
     })
   }
 
-  const levelOptions = levelsList.map(l => ({
-    value: l.id.toString(),
-    label: l.name
-  }))
-
   if (role === 'teacher') {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4">
         <MultiSelectField
           label={t('auth.register.subjects')}
           placeholder={t('auth.register.subjects')}
           options={getSubjectOptions()}
           value={selectedSubjects}
-          onChange={(val) => setValue('subjects', val)}
+          onChange={(val) => setValue('subjects', val, { shouldValidate: true })}
           error={errors.subjects as FieldError}
           maxSelected={2}
           className="w-full"
           disabled={loadingSubjects}
-        />
-
-        <MultiSelectField
-          label={t('auth.register.levels')}
-          placeholder={t('auth.register.levels')}
-          options={levelOptions}
-          value={selectedLevels}
-          onChange={(val) => setValue('levels', val)}
-          error={errors.levels}
-          className="w-full"
-          disabled={loadingLevels}
         />
       </div>
     )
   }
 
   if (role === 'student') {
-    return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <SelectField
-          label={t('auth.register.class')}
-          value={selectedClass}
-          onChange={(val) => setValue('class', val)}
-          options={classOptions}
-          placeholder={t('auth.register.selectClass')}
-          error={errors.class as FieldError}
-        />
-      </div>
-    )
+    return null
   }
 
   if (role === 'parent') {
